@@ -14,6 +14,7 @@ import ShootingStars from '../components/ShootingStars';
 import LogoLoop from '../components/LogoLoop';
 import TiltedCard from '../components/TiltedCard';
 import HeroAboutTransition from '../components/HeroAboutTransition';
+import HorizontalProjectsScroll from '../components/HorizontalProjectsScroll';
 
 const typewriterTitles = [
   'Full Stack Developer',
@@ -381,91 +382,20 @@ const Portfolio = () => {
       </section>
 
       {/* Projects Section */}
-      <section id="projects" className="min-h-screen flex items-center px-6 md:px-[7.6923%] py-20 relative z-10">
-        <div className="w-full max-w-6xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-semibold mb-12 text-[#00FFD1] section-title">Projects</h2>
-          <div className="grid sm:grid-cols-1 md:grid-cols-2 gap-8">
-            {projects.filter(p => p.pinned).map((project) => (
-              <TiltedCard
-                key={project.id}
-                containerHeight="100%"
-                containerWidth="100%"
-                rotateAmplitude={12}
-                scaleOnHover={1.04}
-                showMobileWarning={false}
-                showTooltip={false}
-                className="h-full"
-              >
-                <Card
-                  className="bg-[#121212] border-white/25 rounded-2xl group project-card cursor-pointer flex flex-col h-full [transform-style:preserve-3d]"
-                  onClick={() => navigate(`/project/${project.slug}`)}
-                >
-                  <div className="relative h-48 rounded-t-2xl overflow-hidden [transform-style:preserve-3d]">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="w-full h-full object-cover project-image"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4 project-overlay [transform-style:preserve-3d]">
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        className="p-3 bg-[#00FFD1] text-black rounded-sm hover:bg-[#00FFD1]/80 transition-all duration-300 transform hover:scale-110 project-link shadow-xl [transform:translateZ(45px)]"
-                        title="View on GitHub"
-                      >
-                        <Github className="w-5 h-5" />
-                      </a>
-                      <a
-                        href={project.demo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        className="p-3 bg-white text-black rounded-sm hover:bg-white/80 transition-all duration-300 transform hover:scale-110 project-link shadow-xl [transform:translateZ(45px)]"
-                        title="View Live Demo"
-                      >
-                        <ExternalLink className="w-5 h-5" />
-                      </a>
-                    </div>
-                  </div>
-                  <CardHeader className="[transform-style:preserve-3d]">
-                    <CardTitle className="text-xl md:text-2xl text-white [transform:translateZ(35px)] [transform-style:preserve-3d] transition-transform duration-200">
-                      {project.title}
-                    </CardTitle>
-                    <CardDescription className="text-white/85 text-sm md:text-base leading-relaxed [transform:translateZ(20px)] [transform-style:preserve-3d]">
-                      {project.description}
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent className="mt-auto [transform-style:preserve-3d]">
-                    <div className="flex flex-wrap gap-2 [transform:translateZ(25px)] [transform-style:preserve-3d]">
-                      {project.technologies.map((tech, idx) => (
-                        <Badge
-                          key={idx}
-                          variant="outline"
-                          className="border-[#00FFD1] text-[#00FFD1] bg-[#00FFD1]/10 rounded-sm px-3 py-1 hover:bg-[#00FFD1] hover:text-black transition-all duration-300 tech-badge"
-                        >
-                          {tech}
-                        </Badge>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-              </TiltedCard>
-            ))}
-            {/*Stay tuned message if no pinned projects or just extra info*/}
-            {projects.filter(p => p.pinned).length === 0 && (
-              <div className="col-span-full text-center mt-6">
-                <h3 className="text-2xl md:text-3xl font-semibold text-[#00FFD1] mb-3">
-                  New projects will be added shortly.
-                </h3>
-                <p className="text-white/70 text-base md:text-lg leading-relaxed max-w-2xl mx-auto">
-                  I’m currently building new ideas, improving my skills, and working on several projects behind the scenes.
-                </p>
-              </div>
-            )}
+      <HorizontalProjectsScroll
+        header={
+          <div className="w-full max-w-6xl mx-auto px-6 md:px-[7.6923%]">
+            <h2 className="text-4xl md:text-5xl font-semibold mb-10 md:mb-12 text-[#00FFD1] section-title">Projects</h2>
           </div>
-          <div className="flex justify-center mt-12">
+        }
+        trailingCta={
+          <div className="w-[80vw] sm:w-[60vw] md:w-[40vw] lg:w-[38vw] xl:w-[37vw] max-w-[540px] flex-shrink-0 flex flex-col items-center justify-center text-center px-6">
+            <h3 className="text-2xl md:text-3xl font-semibold text-white mb-4">
+              Want to see more?
+            </h3>
+            <p className="text-white/70 text-base md:text-lg mb-8 max-w-sm">
+              Explore all projects, source code, and detailed breakdowns.
+            </p>
             <Button
               onClick={() => navigate('/projects')}
               className="bg-transparent text-[#00FFD1] hover:text-black hover:bg-[#00FFD1] border border-[#00FFD1] flex items-center gap-2 px-8 py-6 text-xl rounded-none transition-all duration-300"
@@ -473,8 +403,89 @@ const Portfolio = () => {
               View All Projects <ArrowRight className="w-5 h-5" />
             </Button>
           </div>
-        </div>
-      </section>
+        }
+      >
+        {projects.filter(p => p.pinned).map((project) => (
+          <div key={project.id} className="w-[80vw] sm:w-[60vw] md:w-[40vw] lg:w-[38vw] xl:w-[37vw] max-w-[540px] flex-shrink-0">
+            <TiltedCard
+              containerHeight="100%"
+              containerWidth="100%"
+              rotateAmplitude={12}
+              scaleOnHover={1.04}
+              showMobileWarning={false}
+              showTooltip={false}
+              className="h-full"
+            >
+              <Card
+                className="bg-[#121212] border-white/25 rounded-2xl group project-card cursor-pointer flex flex-col h-full [transform-style:preserve-3d]"
+                onClick={() => navigate(`/project/${project.slug}`)}
+              >
+                <div className="relative h-48 rounded-t-2xl overflow-hidden [transform-style:preserve-3d]">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-full object-cover project-image"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4 project-overlay [transform-style:preserve-3d]">
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="p-3 bg-[#00FFD1] text-black rounded-sm hover:bg-[#00FFD1]/80 transition-all duration-300 transform hover:scale-110 project-link shadow-xl [transform:translateZ(45px)]"
+                      title="View on GitHub"
+                    >
+                      <Github className="w-5 h-5" />
+                    </a>
+                    <a
+                      href={project.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="p-3 bg-white text-black rounded-sm hover:bg-white/80 transition-all duration-300 transform hover:scale-110 project-link shadow-xl [transform:translateZ(45px)]"
+                      title="View Live Demo"
+                    >
+                      <ExternalLink className="w-5 h-5" />
+                    </a>
+                  </div>
+                </div>
+                <CardHeader className="[transform-style:preserve-3d]">
+                  <CardTitle className="text-xl md:text-2xl text-white [transform:translateZ(35px)] [transform-style:preserve-3d] transition-transform duration-200">
+                    {project.title}
+                  </CardTitle>
+                  <CardDescription className="text-white/85 text-sm md:text-base leading-relaxed [transform:translateZ(20px)] [transform-style:preserve-3d]">
+                    {project.description}
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="mt-auto [transform-style:preserve-3d]">
+                  <div className="flex flex-wrap gap-2 [transform:translateZ(25px)] [transform-style:preserve-3d]">
+                    {project.technologies.map((tech, idx) => (
+                      <Badge
+                        key={idx}
+                        variant="outline"
+                        className="border-[#00FFD1] text-[#00FFD1] bg-[#00FFD1]/10 rounded-sm px-3 py-1 hover:bg-[#00FFD1] hover:text-black transition-all duration-300 tech-badge"
+                      >
+                        {tech}
+                      </Badge>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </TiltedCard>
+          </div>
+        ))}
+        {/*Stay tuned message if no pinned projects or just extra info*/}
+        {projects.filter(p => p.pinned).length === 0 && (
+          <div className="w-full text-center mt-6">
+            <h3 className="text-2xl md:text-3xl font-semibold text-[#00FFD1] mb-3">
+              New projects will be added shortly.
+            </h3>
+            <p className="text-white/70 text-base md:text-lg leading-relaxed max-w-2xl mx-auto">
+              I’m currently building new ideas, improving my skills, and working on several projects behind the scenes.
+            </p>
+          </div>
+        )}
+      </HorizontalProjectsScroll>
 
       {/* Skills Section */}
       <section id="skills" className="min-h-screen flex items-center px-6 md:px-[7.6923%] py-20 relative z-10">

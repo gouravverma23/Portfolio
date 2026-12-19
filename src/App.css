@@ -8,6 +8,8 @@
 
 html {
   background: #000000;
+  scroll-behavior: auto;
+  overflow-x: clip;
 }
 
 body {
@@ -17,6 +19,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
   background: #000000;
   color: #FFFFFF;
+  overflow-x: clip;
 }
 
 .App {
