@@ -13,6 +13,7 @@ const HorizontalProjectsScroll = ({ header, trailingCta, children }) => {
   const trackRef = useRef(null);
   const [dimensions, setDimensions] = useState({
     scrollDistance: 0,
+    viewportHeight: 0,
     containerHeight: undefined,
   });
 
@@ -27,17 +28,18 @@ const HorizontalProjectsScroll = ({ header, trailingCta, children }) => {
       const scrollDistance = Math.max(0, trackScrollWidth - viewportWidth);
       const containerHeight = Math.max(
         viewportHeight,
-        trackScrollWidth - viewportWidth + viewportHeight
+        scrollDistance + viewportHeight
       );
 
       setDimensions((prev) => {
         if (
           prev.scrollDistance === scrollDistance &&
+          prev.viewportHeight === viewportHeight &&
           prev.containerHeight === containerHeight
         ) {
           return prev;
         }
-        return { scrollDistance, containerHeight };
+        return { scrollDistance, viewportHeight, containerHeight };
       });
     };
 
@@ -65,13 +67,20 @@ const HorizontalProjectsScroll = ({ header, trailingCta, children }) => {
     };
   }, [children]);
 
+  // Track from when the section pins at the top ('start start') all the way
+  // until it completely exits the top of the viewport ('end start').
+  // Continuing translateX during the unpin phase keeps the motion flowing
+  // diagonally toward the top-left (left + up simultaneously) with zero pause.
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ['start start', 'end end'],
+    offset: ['start start', 'end start'],
   });
 
+  const totalHorizontalTravel =
+    dimensions.scrollDistance + dimensions.viewportHeight;
+
   const smoothProgress = useSpring(scrollYProgress, SPRING_CONFIG);
-  const x = useTransform(smoothProgress, [0, 1], [0, -dimensions.scrollDistance]);
+  const x = useTransform(smoothProgress, [0, 1], [0, -totalHorizontalTravel]);
 
   return (
     <section
