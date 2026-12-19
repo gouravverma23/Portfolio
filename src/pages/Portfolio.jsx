@@ -1,8 +1,9 @@
 // from ai
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { personalInfo, about, experience, education, projects, skills, social, services } from '../pageData';
+import Lenis from 'lenis';
+import { personalInfo, experience, education, projects, skills, social, services } from '../pageData';
 import { ExternalLink, Github, Mail, Download, ArrowRight, ChevronDown, Menu, X, Briefcase } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
@@ -12,6 +13,7 @@ import Tilt from 'react-parallax-tilt';
 import ShootingStars from '../components/ShootingStars';
 import LogoLoop from '../components/LogoLoop';
 import TiltedCard from '../components/TiltedCard';
+import HeroAboutTransition from '../components/HeroAboutTransition';
 
 const typewriterTitles = [
   'Full Stack Developer',
@@ -121,6 +123,7 @@ const SkillGroup = ({ group }) => {
 
 const Portfolio = () => {
   const navigate = useNavigate();
+  const lenisRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
   const [displayedText, setDisplayedText] = useState('');
   const [currentTitleIndex, setCurrentTitleIndex] = useState(0);
@@ -128,6 +131,29 @@ const Portfolio = () => {
 
   useEffect(() => {
     setIsVisible(true);
+  }, []);
+
+  // Lenis smooth scroll
+  useEffect(() => {
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+    lenisRef.current = lenis;
+
+    let rafId;
+    const raf = (time) => {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    };
+    rafId = requestAnimationFrame(raf);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+      lenisRef.current = null;
+    };
   }, []);
 
   // Typewriter effect
@@ -156,8 +182,12 @@ const Portfolio = () => {
   const scrollToSection = (sectionId) => {
     const element = document.getElementById(sectionId);
     if (element) {
-      const offsetTop = element.offsetTop - 80;
-      window.scrollTo({ top: offsetTop, behavior: 'smooth' });
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(element, { offset: -80 });
+      } else {
+        const offsetTop = element.offsetTop - 80;
+        window.scrollTo({ top: offsetTop, behavior: 'smooth' });
+      }
     }
   };
 
@@ -176,105 +206,109 @@ const Portfolio = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-black text-white relative overflow-hidden">
+    <div className="min-h-screen bg-black text-white relative overflow-x-clip">
       <BackgroundEffect />
 
       {/* Navbar */}
       <Navbar />
 
-      {/* Hero Section */}
-      <section id="home" className="min-h-screen flex items-center justify-center px-6 md:px-[7.6923%] pt-20 relative z-10">
-        <ShootingStars />
-        <div className={`w-full max-w-6xl transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <div className="flex flex-col lg:flex-row items-center gap-12">
-            <div className="flex-1 space-y-6">
-              <div className="space-y-4">
-                <div className="text-[#00FFD1] text-lg font-medium animate-fade-in">Hello, I'm</div>
-                <h1 className="text-5xl md:text-6xl lg:text-7xl font-semibold leading-tight tracking-tight animate-slide-up">
-                  {personalInfo.name}
-                </h1>
-                <h2 className="text-2xl md:text-3xl lg:text-4xl font-medium text-white/85 animate-slide-up-delay">
-                  {personalInfo.title}
-                </h2>
-                <div className="text-xl md:text-2xl lg:text-3xl font-medium text-[#00FFD1] animate-slide-up-delay min-h-[2rem]">
-                  <span>{displayedText}</span><span className="animate-blink">|</span>
+      {/* Scroll-Driven Hero to About Transition */}
+      <HeroAboutTransition
+        heroContent={
+          <>
+            <ShootingStars />
+            <div className={`w-full max-w-6xl transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+              <div className="flex flex-col lg:flex-row items-center gap-12">
+                <div className="flex-1 space-y-6">
+                  <div className="space-y-4">
+                    <div className="text-[#00FFD1] text-lg font-medium animate-fade-in">Hello, I'm</div>
+                    <h1 className="text-5xl md:text-6xl lg:text-7xl font-semibold leading-tight tracking-tight animate-slide-up">
+                      {personalInfo.name}
+                    </h1>
+                    <h2 className="text-2xl md:text-3xl lg:text-4xl font-medium text-white/85 animate-slide-up-delay">
+                      {personalInfo.title}
+                    </h2>
+                    <div className="text-xl md:text-2xl lg:text-3xl font-medium text-[#00FFD1] animate-slide-up-delay min-h-[2rem]">
+                      <span>{displayedText}</span><span className="animate-blink">|</span>
+                    </div>
+                    <p className="text-lg md:text-xl text-white/70 max-w-2xl animate-fade-in-delay">
+                      {personalInfo.tagline}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-4 pt-4">
+                    <Button
+                      onClick={() => scrollToSection('projects')}
+                      className="bg-[#00FFD1] text-black hover:bg-[#00FFD1]/90 hover:scale-105 h-14 px-6 text-lg font-medium rounded-none flex items-center gap-2 transition-all duration-400 hero-button"
+                    >
+                      View My Work
+                      <ArrowRight className="w-5 h-5" />
+                    </Button>
+                    <Button
+                      onClick={() => scrollToSection('contact')}
+                      className="bg-white/10 text-white hover:bg-white hover:text-black hover:scale-105 h-14 px-6 text-lg font-medium rounded-none transition-all duration-400 hero-button"
+                    >
+                      Get In Touch
+                    </Button>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-4 pt-3 animate-fade-in-delay">
+                    <a
+                      href={`mailto:${personalInfo.email}`}
+                      className="text-white/60 hover:text-[#00FFD1] transition-colors duration-300 p-1"
+                      aria-label="Email"
+                      title={`Email: ${personalInfo.email}`}
+                    >
+                      <Mail className="w-6 h-6" />
+                    </a>
+                    {social.map((platform) => (
+                      <a
+                        key={platform.name}
+                        href={platform.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-white/60 hover:text-[#00FFD1] transition-colors duration-300 p-1"
+                        aria-label={platform.name}
+                        title={platform.name}
+                      >
+                        <platform.icon className="w-6 h-6" />
+                      </a>
+                    ))}
+                  </div>
                 </div>
-                <p className="text-lg md:text-xl text-white/70 max-w-2xl animate-fade-in-delay">
-                  {personalInfo.tagline}
-                </p>
+                <div className="flex-shrink-0">
+                  <div className="relative w-64 h-64 md:w-80 md:h-80 profile-container">
+                    <div className="absolute inset-0 bg-[#00FFD1]/20 rounded-lg blur-3xl animate-pulse-slow"></div>
+                    <Tilt
+                      tiltMaxAngleX={10}
+                      tiltMaxAngleY={10}
+                      perspective={1000}
+                      transitionSpeedMs={1500}
+                      scale={1.05}
+                      glareEnable={false}
+                      glareMaxOpacity={0}
+                      glareColor="#00FFD1"
+                      glarePosition="all"
+                      glareBorderRadius="0.5rem"
+                      className="rounded-lg h-full border border-white/25 tilt-card-glow"
+                    >
+                      <img
+                        src={personalInfo.profileImage}
+                        alt={personalInfo.name}
+                        className="relative w-full h-full object-cover rounded-lg pointer-events-none"
+                      />
+                    </Tilt>
+                  </div>
+                </div>
               </div>
-              <div className="flex flex-wrap gap-4 pt-4">
-                <Button
-                  onClick={() => scrollToSection('projects')}
-                  className="bg-[#00FFD1] text-black hover:bg-[#00FFD1]/90 hover:scale-105 h-14 px-6 text-lg font-medium rounded-none flex items-center gap-2 transition-all duration-400 hero-button"
-                >
-                  View My Work
-                  <ArrowRight className="w-5 h-5" />
-                </Button>
-                <Button
-                  onClick={() => scrollToSection('contact')}
-                  className="bg-white/10 text-white hover:bg-white hover:text-black hover:scale-105 h-14 px-6 text-lg font-medium rounded-none transition-all duration-400 hero-button"
-                >
-                  Get In Touch
-                </Button>
-              </div>
-              <div className="flex flex-wrap items-center gap-4 pt-3 animate-fade-in-delay">
-                <a
-                  href={`mailto:${personalInfo.email}`}
-                  className="text-white/60 hover:text-[#00FFD1] transition-colors duration-300 p-1"
-                  aria-label="Email"
-                  title={`Email: ${personalInfo.email}`}
-                >
-                  <Mail className="w-6 h-6" />
-                </a>
-                {social.map((platform) => (
-                  <a
-                    key={platform.name}
-                    href={platform.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-white/60 hover:text-[#00FFD1] transition-colors duration-300 p-1"
-                    aria-label={platform.name}
-                    title={platform.name}
-                  >
-                    <platform.icon className="w-6 h-6" />
-                  </a>
-                ))}
+              <div className="flex justify-center mt-16 animate-bounce">
+                <ChevronDown className="w-8 h-8 text-[#00FFD1]" />
               </div>
             </div>
-            <div className="flex-shrink-0">
-              <div className="relative w-64 h-64 md:w-80 md:h-80 profile-container">
-                <div className="absolute inset-0 bg-[#00FFD1]/20 rounded-lg blur-3xl animate-pulse-slow"></div>
-                <Tilt
-                  tiltMaxAngleX={10}
-                  tiltMaxAngleY={10}
-                  perspective={1000}
-                  transitionSpeedMs={1500}
-                  scale={1.05}
-                  glareEnable={false}
-                  glareMaxOpacity={0}
-                  glareColor="#00FFD1"
-                  glarePosition="all"
-                  glareBorderRadius="0.5rem"
-                  className="rounded-lg h-full border border-white/25 tilt-card-glow"
-                >
-                  <img
-                    src={personalInfo.profileImage}
-                    alt={personalInfo.name}
-                    className="relative w-full h-full object-cover rounded-lg pointer-events-none"
-                  />
-                </Tilt>
-              </div>
-            </div>
-          </div>
-          <div className="flex justify-center mt-16 animate-bounce">
-            <ChevronDown className="w-8 h-8 text-[#00FFD1]" />
-          </div>
-        </div>
-      </section>
+          </>
+        }
+      />
 
       {/* Tech Stack Marquee */}
-      <section className="relative z-10 py-8 border-y border-white/10 bg-transparent overflow-hidden">
+      <section className="relative z-10 py-8 border-y border-white/10 bg-black overflow-hidden">
         <div className="max-w-6xl mx-auto px-6 mb-4 flex items-center justify-between">
           <p className="text-xs uppercase tracking-widest text-[#00FFD1] font-mono flex items-center gap-2">
             <span className="inline-block w-2 h-2 rounded-full bg-[#00FFD1] animate-pulse"></span>
@@ -296,41 +330,6 @@ const Portfolio = () => {
           fadeOutColor="#000000"
           ariaLabel="Technology skills and tools"
         />
-      </section>
-
-      {/* About Section */}
-      <section id="about" className="min-h-screen flex items-center px-6 md:px-[7.6923%] py-20 relative z-10">
-        <div className="w-full max-w-6xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-semibold mb-12 text-[#00FFD1] section-title">About Me</h2>
-          <div className="grid md:grid-cols-2 gap-8">
-            <Card className="bg-[#121212] border-white/25 rounded-2xl card-hover about-card">
-              <CardHeader>
-                <CardTitle className="text-2xl text-white">Background</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-white/85 text-lg leading-relaxed">{about.intro}</p>
-                <p className="text-white/85 text-lg leading-relaxed mt-4">{about.background}</p>
-              </CardContent>
-            </Card>
-            <Card className="bg-[#121212] border-white/25 rounded-2xl card-hover about-card">
-              <CardHeader>
-                <CardTitle className="text-2xl text-white">Interests & Goals</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-white/85 text-lg leading-relaxed">{about.interests}</p>
-                <p className="text-white/85 text-lg leading-relaxed mt-4">{about.careerGoals}</p>
-              </CardContent>
-            </Card>
-          </div>
-          <div className="flex justify-center mt-12">
-            <Button
-              onClick={() => navigate('/education')}
-              className="bg-transparent text-[#00FFD1] hover:text-black hover:bg-[#00FFD1] border border-[#00FFD1] flex items-center gap-2 px-8 py-6 text-xl rounded-none transition-all duration-300"
-            >
-              Education <ArrowRight className="w-5 h-5" />
-            </Button>
-          </div>
-        </div>
       </section>
 
       {/* Experience Section */}
