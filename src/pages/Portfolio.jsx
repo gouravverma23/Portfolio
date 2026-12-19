@@ -15,6 +15,7 @@ import LogoLoop from '../components/LogoLoop';
 import TiltedCard from '../components/TiltedCard';
 import HeroAboutTransition from '../components/HeroAboutTransition';
 import HorizontalProjectsScroll from '../components/HorizontalProjectsScroll';
+import ExperienceSection from '../components/ExperienceSection';
 
 const typewriterTitles = [
   'Full Stack Developer',
@@ -334,52 +335,7 @@ const Portfolio = () => {
       </section>
 
       {/* Experience Section */}
-      <section id="experience" className="min-h-screen flex items-center px-6 md:px-[7.6923%] py-20 relative z-10">
-        <div className="w-full max-w-6xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-semibold mb-12 text-[#00FFD1] section-title">Experience</h2>
-          <div className="space-y-8">
-            {experience.map((exp) => (
-              <div
-                key={exp.id}
-                className="relative pl-8 border-l-2 border-[#00FFD1]/50 transition-all duration-400 hover:border-[#00FFD1] experience-timeline"
-              >
-                <div className="absolute -left-2 top-0 w-4 h-4 bg-[#00FFD1] rounded-full timeline-dot"></div>
-                <Card className="bg-[#121212] border-white/25 rounded-2xl rounded-tl-none experience-card">
-                  <CardHeader className="flex flex-row items-start gap-4 space-y-0 pb-4">
-                    {exp.logo ? (
-                      <img
-                        src={exp.logo}
-                        alt={exp.company}
-                        className="w-12 h-12 object-cover rounded-full p-0 border border-white/10 flex-shrink-0"
-                      />
-                    ) : (
-                      <div className="w-12 h-12 rounded-full bg-[#00FFD1]/10 border border-[#00FFD1]/30 flex items-center justify-center text-[#00FFD1] flex-shrink-0">
-                        <Briefcase className="w-6 h-6" />
-                      </div>
-                    )}
-                    <div className="flex-1 min-w-0">
-                      <CardTitle className="text-xl md:text-2xl text-white">{exp.role}</CardTitle>
-                      <CardDescription className="text-base md:text-lg text-[#00FFD1] mt-1">
-                        {exp.company} • {exp.duration}
-                      </CardDescription>
-                    </div>
-                  </CardHeader>
-                  <CardContent>
-                    <ul className="space-y-2">
-                      {exp.responsibilities.map((resp, idx) => (
-                        <li key={idx} className="text-white/85 text-base md:text-lg flex items-start gap-2">
-                          <span className="text-[#00FFD1] mt-1">▹</span>
-                          <span>{resp}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </CardContent>
-                </Card>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ExperienceSection items={experience} />
 
       {/* Projects Section */}
       <HorizontalProjectsScroll
