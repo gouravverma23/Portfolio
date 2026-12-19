@@ -8,6 +8,10 @@ const SPRING_CONFIG = {
   restDelta: 0.001,
 };
 
+// Horizontal speed multiplier during vertical entry (bottom -> top) and exit (unpin -> offscreen)
+// Keeping it below 1.0 creates a gentler, slower diagonal top-left glide than the 1:1 pinned phase.
+const DIAGONAL_DRIFT_FACTOR = 0.5;
+
 const HorizontalProjectsScroll = ({ header, trailingCta, children }) => {
   const containerRef = useRef(null);
   const trackRef = useRef(null);
@@ -67,20 +71,31 @@ const HorizontalProjectsScroll = ({ header, trailingCta, children }) => {
     };
   }, [children]);
 
-  // Track from when the section pins at the top ('start start') all the way
-  // until it completely exits the top of the viewport ('end start').
-  // Continuing translateX during the unpin phase keeps the motion flowing
-  // diagonally toward the top-left (left + up simultaneously) with zero pause.
+  // Track the full lifecycle from entering the bottom ('start end') to
+  // completely exiting the top ('end start'):
+  //   0 -> pinStart : gentle diagonal top-left entry while rising into view
+  //   pinStart -> pinEnd : 1:1 pinned horizontal glide across cards & CTA
+  //   pinEnd -> 1 : gentle diagonal top-left exit while scrolling out
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ['start start', 'end start'],
+    offset: ['start end', 'end start'],
   });
 
-  const totalHorizontalTravel =
-    dimensions.scrollDistance + dimensions.viewportHeight;
+  const { scrollDistance, viewportHeight } = dimensions;
+  const totalScroll = viewportHeight + scrollDistance + viewportHeight;
+  const pinStart = totalScroll > 0 ? viewportHeight / totalScroll : 0.33;
+  const pinEnd =
+    totalScroll > 0 ? (viewportHeight + scrollDistance) / totalScroll : 0.67;
+
+  const entryOffset = Math.round(viewportHeight * DIAGONAL_DRIFT_FACTOR);
+  const exitOffset = Math.round(viewportHeight * DIAGONAL_DRIFT_FACTOR);
 
   const smoothProgress = useSpring(scrollYProgress, SPRING_CONFIG);
-  const x = useTransform(smoothProgress, [0, 1], [0, -totalHorizontalTravel]);
+  const x = useTransform(
+    smoothProgress,
+    [0, pinStart, pinEnd, 1],
+    [entryOffset, 0, -scrollDistance, -(scrollDistance + exitOffset)]
+  );
 
   return (
     <section
