@@ -63,7 +63,9 @@ const HeroAboutTransition = ({ heroContent }) => {
           }}
           className="w-full h-full flex items-center justify-center will-change-transform"
         >
-          {heroContent}
+          {typeof heroContent === 'function'
+            ? heroContent(heroScrollProgress)
+            : heroContent}
         </motion.div>
       </section>
 

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { motion, useTransform, useMotionValue } from 'motion/react';
 import { ArrowRight, Sparkles, Mail, Copy, Check } from 'lucide-react';
 import profileCutout from './ui/profilecutout.png';
 import { personalInfo, social } from '../pageData';
@@ -17,9 +18,26 @@ const formatIST = () => {
   }
 };
 
-const HeroSection = ({ onScrollToSection }) => {
+const HeroSection = ({ onScrollToSection, scrollProgress }) => {
   const [istTime, setIstTime] = useState(formatIST);
   const [copied, setCopied] = useState(false);
+
+  const fallbackProgress = useMotionValue(0);
+  const progress = scrollProgress || fallbackProgress;
+
+  // Multi-layer depth parallax driven directly by scroll (Lenis handles smoothing)
+  const glowY = useTransform(progress, [0, 1], [0, 48]);
+  const glowOpacity = useTransform(progress, [0, 1], [1, 0.35]);
+
+  const wordmarkY = useTransform(progress, [0, 1], ['0%', '22%']);
+  const wordmarkScale = useTransform(progress, [0, 1], [1, 0.94]);
+  const wordmarkOpacity = useTransform(progress, [0, 1], [1, 0.35]);
+
+  const portraitY = useTransform(progress, [0, 1], ['0%', '-6%']);
+  const portraitScale = useTransform(progress, [0, 1], [1, 1.04]);
+
+  const foregroundY = useTransform(progress, [0, 1], ['0%', '-14%']);
+  const foregroundOpacity = useTransform(progress, [0, 0.85], [1, 0]);
 
   const handleCopyEmail = async () => {
     try {
@@ -45,15 +63,17 @@ const HeroSection = ({ onScrollToSection }) => {
   return (
     <div className="relative w-full h-full flex flex-col justify-end bg-black overflow-hidden select-none">
       {/* Subtle radial glow behind portrait using site accent */}
-      <div
+      <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_38%,rgba(0,255,209,0.14)_0%,transparent_60%)] md:bg-[radial-gradient(ellipse_at_55%_45%,rgba(0,255,209,0.14)_0%,transparent_60%)]"
+        style={{ y: glowY, opacity: glowOpacity }}
+        className="pointer-events-none absolute inset-0 will-change-transform bg-[radial-gradient(ellipse_at_50%_38%,rgba(0,255,209,0.14)_0%,transparent_60%)] md:bg-[radial-gradient(ellipse_at_55%_45%,rgba(0,255,209,0.14)_0%,transparent_60%)]"
       />
 
-      {/* Massive Background Condensed Wordmark */}
-      <div
+      {/* Massive Background Condensed Wordmark (deepest parallax layer) */}
+      <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-[76px] sm:top-[84px] md:top-[96px] flex justify-center items-start z-0 px-2"
+        style={{ y: wordmarkY, scale: wordmarkScale, opacity: wordmarkOpacity }}
+        className="pointer-events-none absolute inset-x-0 top-[76px] sm:top-[84px] md:top-[96px] flex justify-center items-start z-0 px-2 will-change-transform"
       >
         <span
           className="uppercase font-normal leading-[0.82] tracking-[-0.03em] text-center whitespace-nowrap"
@@ -71,10 +91,13 @@ const HeroSection = ({ onScrollToSection }) => {
         >
           PORTFOLIO
         </span>
-      </div>
+      </motion.div>
 
-      {/* Foreground Profile Cutout */}
-      <div className="pointer-events-none absolute inset-x-0 top-[96px] bottom-[210px] sm:top-[104px] sm:bottom-[190px] md:inset-x-0 md:top-auto md:bottom-0 z-10 flex justify-center items-end">
+      {/* Foreground Profile Cutout (mid parallax layer) */}
+      <motion.div
+        style={{ y: portraitY, scale: portraitScale }}
+        className="pointer-events-none absolute inset-x-0 top-[96px] bottom-[210px] sm:top-[104px] sm:bottom-[190px] md:inset-x-0 md:top-auto md:bottom-0 z-10 flex justify-center items-end will-change-transform"
+      >
         <div className="relative w-[90vw] sm:w-[70vw] md:w-[54vw] lg:w-[44vw] max-w-[660px] h-full md:h-[82vh] flex items-end justify-center">
           <img
             src={profileCutout}
@@ -87,7 +110,7 @@ const HeroSection = ({ onScrollToSection }) => {
             className="absolute inset-x-0 bottom-0 h-20 md:h-28 bg-gradient-to-t from-black via-black/75 to-transparent"
           />
         </div>
-      </div>
+      </motion.div>
 
       {/* Bottom dark scrim on mobile so overlaid text & buttons always stay crisp */}
       <div
@@ -95,8 +118,11 @@ const HeroSection = ({ onScrollToSection }) => {
         className="pointer-events-none md:hidden absolute inset-x-0 bottom-0 h-[44vh] z-10 bg-gradient-to-t from-black via-black/95 to-transparent"
       />
 
-      {/* Main Overlay Content (Left Name/Buttons + Right Tagline/IST Clock) */}
-      <div className="relative z-20 px-5 sm:px-8 md:px-12 pb-6 sm:pb-8 md:pb-12 pt-4">
+      {/* Main Overlay Content (foreground parallax layer) */}
+      <motion.div
+        style={{ y: foregroundY, opacity: foregroundOpacity }}
+        className="relative z-20 px-5 sm:px-8 md:px-12 pb-6 sm:pb-8 md:pb-12 pt-4 will-change-transform"
+      >
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 md:gap-8">
           {/* Left Column */}
           <div className="w-full md:max-w-md space-y-3 md:space-y-4 pointer-events-auto">
@@ -221,7 +247,7 @@ const HeroSection = ({ onScrollToSection }) => {
             )}
           </button>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 };

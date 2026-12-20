@@ -217,7 +217,12 @@ const Portfolio = () => {
 
       {/* Scroll-Driven Hero to About Transition */}
       <HeroAboutTransition
-        heroContent={<HeroSection onScrollToSection={scrollToSection} />}
+        heroContent={(heroScrollProgress) => (
+          <HeroSection
+            onScrollToSection={scrollToSection}
+            scrollProgress={heroScrollProgress}
+          />
+        )}
       />
 
       {/* Tech Stack Marquee */}
