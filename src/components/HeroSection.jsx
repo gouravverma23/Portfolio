@@ -32,23 +32,23 @@ const HeroSection = ({ onScrollToSection }) => {
   const lastName = nameParts.slice(1).join(' ');
 
   return (
-    <div className="relative w-full h-full flex flex-col justify-between bg-black overflow-hidden select-none">
+    <div className="relative w-full h-full flex flex-col justify-end bg-black overflow-hidden select-none">
       {/* Subtle radial glow behind portrait using site accent */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_55%_45%,rgba(0,255,209,0.14)_0%,transparent_60%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_38%,rgba(0,255,209,0.14)_0%,transparent_60%)] md:bg-[radial-gradient(ellipse_at_55%_45%,rgba(0,255,209,0.14)_0%,transparent_60%)]"
       />
 
       {/* Massive Background Condensed Wordmark */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-[88px] sm:top-[92px] md:top-[96px] flex justify-center items-start z-0 px-2"
+        className="pointer-events-none absolute inset-x-0 top-[76px] sm:top-[84px] md:top-[96px] flex justify-center items-start z-0 px-2"
       >
         <span
-          className="uppercase font-normal leading-[0.8] tracking-[-0.03em] text-center whitespace-nowrap"
+          className="uppercase font-normal leading-[0.82] tracking-[-0.03em] text-center whitespace-nowrap"
           style={{
             fontFamily: "'Bebas Neue', sans-serif",
-            fontSize: 'clamp(7.5rem, 26vw, 29rem)',
+            fontSize: 'clamp(4.4rem, 25vw, 29rem)',
             transform: 'scaleX(0.84) scaleY(1.18)',
             transformOrigin: 'top center',
             background:
@@ -62,9 +62,9 @@ const HeroSection = ({ onScrollToSection }) => {
         </span>
       </div>
 
-      {/* Foreground Profile Cutout anchored bottom-center */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center items-end">
-        <div className="relative w-[88vw] sm:w-[68vw] md:w-[54vw] lg:w-[44vw] max-w-[660px] h-[66vh] sm:h-[74vh] md:h-[82vh] flex items-end justify-center">
+      {/* Foreground Profile Cutout */}
+      <div className="pointer-events-none absolute inset-x-0 top-[96px] bottom-[210px] sm:top-[104px] sm:bottom-[190px] md:inset-x-0 md:top-auto md:bottom-0 z-10 flex justify-center items-end">
+        <div className="relative w-[90vw] sm:w-[70vw] md:w-[54vw] lg:w-[44vw] max-w-[660px] h-full md:h-[82vh] flex items-end justify-center">
           <img
             src={profileCutout}
             alt={personalInfo.name}
@@ -73,16 +73,22 @@ const HeroSection = ({ onScrollToSection }) => {
           {/* Smooth bottom fade into #000000 */}
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black via-black/75 to-transparent"
+            className="absolute inset-x-0 bottom-0 h-20 md:h-28 bg-gradient-to-t from-black via-black/75 to-transparent"
           />
         </div>
       </div>
 
+      {/* Bottom dark scrim on mobile so overlaid text & buttons always stay crisp */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none md:hidden absolute inset-x-0 bottom-0 h-[44vh] z-10 bg-gradient-to-t from-black via-black/95 to-transparent"
+      />
+
       {/* Main Overlay Content (Left Name/Buttons + Right Tagline/IST Clock) */}
-      <div className="relative z-20 flex-1 flex flex-col justify-end px-6 md:px-12 pb-8 md:pb-12">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
+      <div className="relative z-20 px-5 sm:px-8 md:px-12 pb-6 sm:pb-8 md:pb-12 pt-4">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 md:gap-8">
           {/* Left Column */}
-          <div className="max-w-md space-y-4 pointer-events-auto">
+          <div className="w-full md:max-w-md space-y-3 md:space-y-4 pointer-events-auto">
             <div>
               <p
                 className="text-2xl sm:text-3xl md:text-4xl text-white/95 -mb-1 sm:-mb-2"
@@ -91,16 +97,16 @@ const HeroSection = ({ onScrollToSection }) => {
                 Hello, I&apos;m
               </p>
               <h1
-                className="text-6xl sm:text-7xl lg:text-8xl uppercase font-normal leading-[0.88] tracking-[0.01em] text-white"
+                className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl uppercase font-normal leading-[0.88] tracking-[0.01em] text-white"
                 style={{ fontFamily: "'Bebas Neue', sans-serif" }}
               >
-                <span className="block">{firstName}</span>
-                {lastName && <span className="block">{lastName}</span>}
+                <span className="inline md:block mr-2 md:mr-0">{firstName}</span>
+                {lastName && <span className="inline md:block">{lastName}</span>}
               </h1>
             </div>
 
-            <div className="space-y-1.5">
-              <p className="text-xs sm:text-sm uppercase tracking-[0.16em] text-[#00FFD1] font-semibold">
+            <div className="space-y-1">
+              <p className="text-[11px] sm:text-xs md:text-sm uppercase tracking-[0.16em] text-[#00FFD1] font-semibold">
                 {personalInfo.title}
               </p>
               <p className="text-xs sm:text-sm text-white/70 max-w-xs leading-relaxed">
@@ -109,11 +115,11 @@ const HeroSection = ({ onScrollToSection }) => {
             </div>
 
             {/* Primary & Secondary Buttons */}
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="flex items-center gap-2.5 sm:gap-3 pt-1">
               <button
                 type="button"
                 onClick={() => onScrollToSection('contact')}
-                className="inline-flex items-center gap-2 bg-[#00FFD1] text-black hover:bg-[#00FFD1]/90 px-5 sm:px-6 py-3 text-sm sm:text-base font-semibold tracking-wide transition-transform duration-300 hover:scale-[1.03] hero-button"
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-[#00FFD1] text-black hover:bg-[#00FFD1]/90 px-4 sm:px-6 py-2.5 sm:py-3 text-sm sm:text-base font-semibold tracking-wide transition-transform duration-300 hover:scale-[1.03] hero-button whitespace-nowrap"
               >
                 Start a Project
                 <ArrowRight className="w-4 h-4" />
@@ -121,7 +127,7 @@ const HeroSection = ({ onScrollToSection }) => {
               <button
                 type="button"
                 onClick={() => onScrollToSection('projects')}
-                className="inline-flex items-center gap-2 bg-black/50 backdrop-blur-sm border border-white/25 text-white hover:border-[#00FFD1] hover:text-[#00FFD1] px-5 sm:px-6 py-3 text-sm sm:text-base font-medium tracking-wide transition-all duration-300"
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-black/60 backdrop-blur-sm border border-white/25 text-white hover:border-[#00FFD1] hover:text-[#00FFD1] px-4 sm:px-6 py-2.5 sm:py-3 text-sm sm:text-base font-medium tracking-wide transition-all duration-300 whitespace-nowrap"
               >
                 View My Work
               </button>
@@ -129,8 +135,8 @@ const HeroSection = ({ onScrollToSection }) => {
           </div>
 
           {/* Right Column */}
-          <div className="flex flex-col md:items-end justify-between gap-6 md:gap-12 pointer-events-auto">
-            {/* Subtle Tagline Callout */}
+          <div className="flex flex-col md:items-end justify-between gap-4 md:gap-12 pointer-events-auto">
+            {/* Subtle Tagline Callout (desktop only) */}
             <div className="hidden md:flex items-center gap-3 max-w-[230px]">
               <span className="w-8 h-8 rounded-full border border-[#00FFD1]/50 bg-[#00FFD1]/10 flex items-center justify-center flex-shrink-0">
                 <Sparkles className="w-3.5 h-3.5 text-[#00FFD1]" />
@@ -141,14 +147,16 @@ const HeroSection = ({ onScrollToSection }) => {
             </div>
 
             {/* Bottom-Right IST Clock & Reply Note */}
-            <div className="md:text-right border-t md:border-t-0 border-white/10 pt-4 md:pt-0">
-              <p className="text-[11px] uppercase tracking-[0.2em] text-[#00FFD1] font-mono mb-1">
-                IST · India
-              </p>
-              <p className="text-2xl sm:text-3xl md:text-4xl font-semibold text-white tracking-tight tabular-nums leading-none">
-                {istTime}
-              </p>
-              <p className="text-xs sm:text-sm text-white/65 mt-2">
+            <div className="flex items-end justify-between md:block md:text-right border-t md:border-t-0 border-white/10 pt-3 md:pt-0">
+              <div>
+                <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#00FFD1] font-mono mb-0.5 md:mb-1">
+                  IST · India
+                </p>
+                <p className="text-lg sm:text-2xl md:text-3xl lg:text-4xl font-semibold text-white tracking-tight tabular-nums leading-none">
+                  {istTime}
+                </p>
+              </div>
+              <p className="text-[11px] sm:text-xs md:text-sm text-white/65 md:mt-2 text-right">
                 I usually reply within a day.
               </p>
             </div>

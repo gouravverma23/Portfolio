@@ -40,7 +40,7 @@ const ExperienceBlock = ({ exp, index, isLast, isDesktop }) => {
   return (
     <div
       ref={blockRef}
-      className={`relative grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start lg:items-center py-24 lg:py-36 lg:pl-12 ${
+      className={`relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start lg:items-center py-14 sm:py-20 lg:py-36 lg:pl-12 ${
         !isLast ? 'border-b border-white/10' : ''
       }`}
     >
@@ -94,7 +94,7 @@ const ExperienceBlock = ({ exp, index, isLast, isDesktop }) => {
       {/* Right Scrolling Bullet Cards Column — faster parallax speed */}
       <motion.div
         style={isDesktop ? { y: rightParallaxY } : undefined}
-        className="lg:col-span-7 flex flex-col gap-6 md:gap-8 will-change-transform"
+        className="lg:col-span-7 flex flex-col gap-4 sm:gap-6 md:gap-8 will-change-transform"
       >
         {exp.responsibilities.map((resp, idx) => (
           <motion.div
@@ -107,7 +107,7 @@ const ExperienceBlock = ({ exp, index, isLast, isDesktop }) => {
               delay: idx * 0.05,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="flex items-start gap-4 p-6 md:p-7 bg-white/[0.03] border border-white/10 rounded-xl hover:border-[#00FFD1]/40 transition-colors duration-300"
+            className="flex items-start gap-3.5 sm:gap-4 p-5 sm:p-6 md:p-7 bg-white/[0.03] border border-white/10 rounded-xl hover:border-[#00FFD1]/40 transition-colors duration-300"
           >
             <span className="w-2.5 h-2.5 rounded-full bg-[#00FFD1] flex-shrink-0 mt-2" />
             <p className="text-white/85 text-base md:text-lg leading-relaxed">

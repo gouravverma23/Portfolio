@@ -108,13 +108,13 @@ const HorizontalProjectsScroll = ({ header, trailingCta, children }) => {
           : '100vh',
       }}
     >
-      <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center">
+      <div className="sticky top-0 h-screen h-[100svh] w-full overflow-hidden flex items-center">
         <div className="w-full flex flex-col justify-center">
           {header}
           <motion.div
             ref={trackRef}
             style={{ x }}
-            className="flex flex-nowrap items-stretch w-max will-change-transform gap-6 md:gap-8 pl-[8vw] sm:pl-[20vw] md:pl-[35vw] pr-6 md:pr-[7.6923%]"
+            className="flex flex-nowrap items-stretch w-max will-change-transform gap-5 sm:gap-6 md:gap-8 pl-[8vw] sm:pl-[16vw] md:pl-[35vw] pr-[8vw] md:pr-[7.6923%]"
           >
             {children}
             {trailingCta}

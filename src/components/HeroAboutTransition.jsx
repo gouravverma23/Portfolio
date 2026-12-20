@@ -53,7 +53,7 @@ const HeroAboutTransition = ({ heroContent }) => {
       {/* Hero Section (sticky background layer) */}
       <section
         id="home"
-        className="sticky top-0 h-screen z-0 flex items-center justify-center overflow-hidden"
+        className="sticky top-0 h-screen h-[100svh] z-0 flex items-center justify-center overflow-hidden"
       >
         <motion.div
           style={{
@@ -73,12 +73,12 @@ const HeroAboutTransition = ({ heroContent }) => {
         id="about"
         className="relative z-10 h-[220vh] bg-black"
       >
-        <div className="sticky top-0 h-screen flex items-center px-6 md:px-[7.6923%]">
+        <div className="sticky top-0 h-screen h-[100svh] flex items-center px-5 sm:px-8 md:px-[7.6923%]">
           <div className="w-full max-w-5xl mx-auto">
-            <h2 className="text-sm md:text-base uppercase tracking-[0.2em] text-[#00FFD1] font-medium mb-8">
+            <h2 className="text-xs sm:text-sm md:text-base uppercase tracking-[0.2em] text-[#00FFD1] font-medium mb-6 md:mb-8">
               About Me
             </h2>
-            <p className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-medium leading-[1.35] tracking-tight text-white">
+            <p className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-medium leading-[1.45] sm:leading-[1.38] md:leading-[1.35] tracking-tight text-white">
               {words.map((word, index) => {
                 const start = index / words.length;
                 const end = (index + 1) / words.length;
