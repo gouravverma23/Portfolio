@@ -1,8 +1,24 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { motion, useScroll } from 'motion/react';
 import { Layers } from 'lucide-react';
 import WireframeBuildAnimation from './WireframeBuildAnimation';
 import FullStackStackAnimation from './FullStackStackAnimation';
+
+const useIsDesktop = () => {
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const onChange = (e) => setIsDesktop(e.matches);
+    setIsDesktop(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  return isDesktop;
+};
 
 const SERVICE_LIST = [
   {
@@ -26,30 +42,42 @@ const SERVICE_LIST = [
   },
 ];
 
-const ServiceRow = ({ service, isLast }) => {
-  const rowRef = useRef(null);
+const ServiceRow = ({ service, isLast, isDesktop }) => {
+  const containerRef = useRef(null);
+  const visualRef = useRef(null);
 
-  // When pinned, the row locks at vertical center from 'start start' until 'end end'.
-  // The full animation plays while the left copy stays centered, then cleanly unpins
-  // and scrolls straight into the next service.
-  const { scrollYProgress } = useScroll({
-    target: rowRef,
+  // Desktop: sticky pinned stage — text stays centered below navbar while animation scrubs 0 -> 1.
+  // Mobile/Tablet: natural vertical flow — text never pushes off-screen and animation scrubs
+  // cleanly while the visual frame travels into the center of the viewport.
+  const { scrollYProgress: desktopProgress } = useScroll({
+    target: containerRef,
     offset: ['start start', 'end end'],
   });
 
-  const PlaceholderIcon = service.icon;
+  const { scrollYProgress: mobileProgress } = useScroll({
+    target: visualRef,
+    offset: ['start 92%', 'center 52%'],
+  });
+
+  const activeProgress = isDesktop ? desktopProgress : mobileProgress;
 
   return (
     <div
-      ref={rowRef}
-      className={`relative h-[220vh] ${
+      ref={containerRef}
+      className={`relative ${isDesktop ? 'h-[200vh]' : 'py-12 sm:py-16'} ${
         !isLast ? 'border-b border-white/10' : ''
       }`}
     >
-      <div className="sticky top-0 h-screen h-[100svh] flex items-center py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center w-full">
+      <div
+        className={
+          isDesktop
+            ? 'sticky top-0 h-screen flex items-center pt-24 pb-12'
+            : 'w-full'
+        }
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-center w-full">
           {/* Left Text Column */}
-          <div className="lg:col-span-5 space-y-5">
+          <div className="lg:col-span-5 space-y-4 sm:space-y-5">
             <span className="inline-block text-xs sm:text-sm uppercase tracking-[0.2em] text-[#00FFD1]/80 font-mono">
               {service.index}
             </span>
@@ -58,11 +86,11 @@ const ServiceRow = ({ service, isLast }) => {
               {service.title}
             </h3>
 
-            <p className="text-white/75 text-base sm:text-lg leading-relaxed">
+            <p className="text-white/75 text-sm sm:text-base lg:text-lg leading-relaxed max-w-lg">
               {service.description}
             </p>
 
-            <div className="flex flex-wrap gap-2 pt-2">
+            <div className="flex flex-wrap gap-2 pt-1">
               {service.highlights.map((item) => (
                 <span
                   key={item}
@@ -74,10 +102,10 @@ const ServiceRow = ({ service, isLast }) => {
             </div>
 
             {/* Minimal scroll progress hairline */}
-            <div className="pt-3 max-w-[200px]">
+            <div className="pt-2 max-w-[180px]">
               <div className="relative h-px w-full bg-white/15 overflow-hidden">
                 <motion.span
-                  style={{ scaleX: scrollYProgress, transformOrigin: 'left' }}
+                  style={{ scaleX: activeProgress, transformOrigin: 'left' }}
                   className="absolute inset-0 bg-[#00FFD1] will-change-transform"
                 />
               </div>
@@ -85,19 +113,14 @@ const ServiceRow = ({ service, isLast }) => {
           </div>
 
           {/* Right Visual Column */}
-          <div className="lg:col-span-7 flex items-center justify-center lg:justify-end">
+          <div
+            ref={visualRef}
+            className="lg:col-span-7 w-full flex items-center justify-center lg:justify-end"
+          >
             {service.visual === 'wireframe' ? (
-              <WireframeBuildAnimation progress={scrollYProgress} />
-            ) : service.visual === 'fullstack' ? (
-              <FullStackStackAnimation progress={scrollYProgress} />
+              <WireframeBuildAnimation progress={activeProgress} />
             ) : (
-              <div className="w-full max-w-xl aspect-[16/10] rounded-xl border border-dashed border-white/15 bg-white/[0.02] flex flex-col items-center justify-center gap-3 text-center px-6">
-                <div className="p-3.5 rounded-full bg-[#00FFD1]/10 border border-[#00FFD1]/30">
-                  {PlaceholderIcon && (
-                    <PlaceholderIcon className="w-6 h-6 text-[#00FFD1]" />
-                  )}
-                </div>
-              </div>
+              <FullStackStackAnimation progress={activeProgress} />
             )}
           </div>
         </div>
@@ -107,10 +130,12 @@ const ServiceRow = ({ service, isLast }) => {
 };
 
 const ServicesSection = () => {
+  const isDesktop = useIsDesktop();
+
   return (
     <section
       id="services"
-      className="px-6 md:px-[7.6923%] pt-20 lg:pt-28 pb-12 relative z-10 overflow-x-clip"
+      className="px-5 sm:px-6 md:px-[7.6923%] pt-20 lg:pt-28 pb-12 relative z-10 overflow-x-clip"
     >
       <div className="w-full max-w-6xl mx-auto">
         <motion.h2
@@ -129,6 +154,7 @@ const ServicesSection = () => {
               key={service.id}
               service={service}
               isLast={index === SERVICE_LIST.length - 1}
+              isDesktop={isDesktop}
             />
           ))}
         </div>

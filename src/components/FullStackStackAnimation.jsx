@@ -13,19 +13,19 @@ const FullStackStackAnimation = ({ progress }) => {
   const frameScale = useTransform(progress, [0, 0.65, 1], [0.95, 1, 1.01]);
 
   // 3 layers converging from spread opposing positions into a tight unified stack
-  const l1Y = useTransform(progress, [0.04, 0.7], [-46, 0]);
-  const l1X = useTransform(progress, [0.04, 0.7], [-34, 0]);
-  const l1Rot = useTransform(progress, [0.04, 0.7], [-3, 0]);
+  const l1Y = useTransform(progress, [0.04, 0.7], [-28, 0]);
+  const l1X = useTransform(progress, [0.04, 0.7], [-24, 0]);
+  const l1Rot = useTransform(progress, [0.04, 0.7], [-2.5, 0]);
   const l1Opacity = useTransform(progress, [0.02, 0.22], [0.25, 1]);
 
   const l2Y = useTransform(progress, [0.08, 0.72], [0, 0]);
-  const l2X = useTransform(progress, [0.08, 0.72], [38, 0]);
-  const l2Rot = useTransform(progress, [0.08, 0.72], [2.5, 0]);
+  const l2X = useTransform(progress, [0.08, 0.72], [28, 0]);
+  const l2Rot = useTransform(progress, [0.08, 0.72], [2, 0]);
   const l2Opacity = useTransform(progress, [0.05, 0.26], [0.25, 1]);
 
-  const l3Y = useTransform(progress, [0.12, 0.74], [46, 0]);
-  const l3X = useTransform(progress, [0.12, 0.74], [-34, 0]);
-  const l3Rot = useTransform(progress, [0.12, 0.74], [-2.5, 0]);
+  const l3Y = useTransform(progress, [0.12, 0.74], [28, 0]);
+  const l3X = useTransform(progress, [0.12, 0.74], [-24, 0]);
+  const l3Rot = useTransform(progress, [0.12, 0.74], [-2, 0]);
   const l3Opacity = useTransform(progress, [0.08, 0.3], [0.25, 1]);
 
   // Vertical sync connectors drawn once layers start converging
@@ -61,17 +61,17 @@ const FullStackStackAnimation = ({ progress }) => {
   ];
 
   return (
-    <div className="relative w-full max-w-xl mx-auto lg:mx-0 py-8 px-2 sm:px-4">
+    <div className="relative w-full max-w-xl mx-auto lg:mx-0 py-2 sm:py-4">
       {/* Subtle completion glow */}
       <motion.div
         aria-hidden="true"
         style={{ opacity: borderGlowOpacity }}
-        className="pointer-events-none absolute -inset-3 rounded-2xl bg-[#00FFD1]/10 blur-2xl"
+        className="pointer-events-none absolute -inset-2 rounded-2xl bg-[#00FFD1]/10 blur-2xl"
       />
 
       <motion.div
         style={{ scale: frameScale }}
-        className="relative rounded-xl border border-white/15 bg-[#0a0a0a] shadow-2xl overflow-visible will-change-transform"
+        className="relative rounded-xl border border-white/15 bg-[#0a0a0a] shadow-2xl overflow-hidden will-change-transform"
       >
         <motion.div
           aria-hidden="true"
@@ -93,7 +93,7 @@ const FullStackStackAnimation = ({ progress }) => {
         </div>
 
         {/* Stacked Layers Canvas */}
-        <div className="p-5 sm:p-6 space-y-5">
+        <div className="p-4 sm:p-6 space-y-5 overflow-hidden">
           <div className="relative space-y-2.5">
             {/* Vertical sync rails on left & right */}
             <motion.span

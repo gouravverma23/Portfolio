@@ -80,18 +80,18 @@ const WireframeBuildAnimation = ({ progress }) => {
   const footerOpacity = useTransform(progress, [0.46, 0.68], [0, 1]);
 
   return (
-    <div className="relative w-full max-w-xl mx-auto lg:mx-0 py-10 px-2 sm:px-4">
+    <div className="relative w-full max-w-xl mx-auto lg:mx-0 py-2 sm:py-4">
       {/* Subtle ambient glow behind assembled frame */}
       <motion.div
         aria-hidden="true"
         style={{ opacity: borderGlowOpacity }}
-        className="pointer-events-none absolute -inset-3 rounded-2xl bg-[#00FFD1]/10 blur-2xl"
+        className="pointer-events-none absolute -inset-2 rounded-2xl bg-[#00FFD1]/10 blur-2xl"
       />
 
       {/* Desktop Browser Frame */}
       <motion.div
         style={{ scale: frameScale }}
-        className="relative rounded-xl border border-white/15 bg-[#0a0a0a] shadow-2xl overflow-visible will-change-transform"
+        className="relative rounded-xl border border-white/15 bg-[#0a0a0a] shadow-2xl overflow-hidden will-change-transform"
       >
         {/* Crisp accent border overlay on completion */}
         <motion.div
@@ -116,7 +116,7 @@ const WireframeBuildAnimation = ({ progress }) => {
         </div>
 
         {/* Wireframe Assembly Canvas */}
-        <div className="p-4 sm:p-5 space-y-4">
+        <div className="p-3.5 sm:p-5 space-y-3 sm:space-y-4 overflow-hidden">
           {/* 1. Navbar Wireframe (split converging) */}
           <div className="flex items-center justify-between px-3 py-2 rounded-lg border border-white/10 bg-white/[0.03]">
             <motion.div
