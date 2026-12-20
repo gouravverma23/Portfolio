@@ -19,6 +19,7 @@ import HorizontalProjectsScroll from '../components/HorizontalProjectsScroll';
 import ExperienceSection from '../components/ExperienceSection';
 import SkillsSection from '../components/SkillsSection';
 import ServicesSection from '../components/ServicesSection';
+import ContactSection from '../components/ContactSection';
 
 const typewriterTitles = [
   'Full Stack Developer',
@@ -346,46 +347,7 @@ const Portfolio = () => {
       <ServicesSection />
 
       {/* Contact Section */}
-      <section id="contact" className="min-h-screen flex items-center px-6 md:px-[7.6923%] py-20 relative z-10">
-        <div className="w-full max-w-4xl mx-auto text-center">
-          <h2 className="text-4xl md:text-5xl font-semibold mb-8 text-[#00FFD1] section-title">Get In Touch</h2>
-          <p className="text-xl md:text-2xl text-white/85 mb-12 max-w-2xl mx-auto">
-            I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
-          </p>
-          <div className="flex flex-col items-center gap-6">
-            <a
-              href={`mailto:${personalInfo.email}`}
-              className="inline-flex items-center gap-3 bg-[#00FFD1] text-black hover:bg-[#00FFD1]/90 hover:scale-105 h-14 px-8 text-lg font-medium rounded-none transition-all duration-400 contact-button"
-            >
-              <Mail className="w-5 h-5" />
-              Send Email
-            </a>
-            <a
-              href={personalInfo.resume}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 bg-white/10 text-white hover:bg-white hover:text-black hover:scale-105 h-14 px-8 text-lg font-medium rounded-none transition-all duration-400 contact-button"
-            >
-              <Download className="w-5 h-5" />
-              Download Resume
-            </a>
-            <div className="flex gap-6 mt-8">
-              {social.map((platform) => (
-                <a
-                  key={platform.name}
-                  href={platform.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-3 bg-white/10 hover:bg-[#00FFD1] hover:text-black text-white transition-all duration-300 social-icon"
-                  aria-label={platform.name}
-                >
-                  <platform.icon className="w-6 h-6" />
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      <ContactSection />
 
       {/* Footer */}
       <footer className="border-t border-white/25 py-8 px-6 md:px-[7.6923%] relative z-10">
