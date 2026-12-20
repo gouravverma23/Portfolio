@@ -53,7 +53,7 @@ const HeroAboutTransition = ({ heroContent }) => {
       {/* Hero Section (sticky background layer) */}
       <section
         id="home"
-        className="sticky top-0 h-screen z-0 flex items-center justify-center px-6 md:px-[7.6923%] pt-20 overflow-hidden"
+        className="sticky top-0 h-screen z-0 flex items-center justify-center overflow-hidden"
       >
         <motion.div
           style={{

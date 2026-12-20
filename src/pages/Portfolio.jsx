@@ -14,6 +14,7 @@ import ShootingStars from '../components/ShootingStars';
 import LogoLoop from '../components/LogoLoop';
 import TiltedCard from '../components/TiltedCard';
 import HeroAboutTransition from '../components/HeroAboutTransition';
+import HeroSection from '../components/HeroSection';
 import HorizontalProjectsScroll from '../components/HorizontalProjectsScroll';
 import ExperienceSection from '../components/ExperienceSection';
 
@@ -216,97 +217,7 @@ const Portfolio = () => {
 
       {/* Scroll-Driven Hero to About Transition */}
       <HeroAboutTransition
-        heroContent={
-          <>
-            <ShootingStars />
-            <div className={`w-full max-w-6xl transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-              <div className="flex flex-col lg:flex-row items-center gap-12">
-                <div className="flex-1 space-y-6">
-                  <div className="space-y-4">
-                    <div className="text-[#00FFD1] text-lg font-medium animate-fade-in">Hello, I'm</div>
-                    <h1 className="text-5xl md:text-6xl lg:text-7xl font-semibold leading-tight tracking-tight animate-slide-up">
-                      {personalInfo.name}
-                    </h1>
-                    <h2 className="text-2xl md:text-3xl lg:text-4xl font-medium text-white/85 animate-slide-up-delay">
-                      {personalInfo.title}
-                    </h2>
-                    <div className="text-xl md:text-2xl lg:text-3xl font-medium text-[#00FFD1] animate-slide-up-delay min-h-[2rem]">
-                      <span>{displayedText}</span><span className="animate-blink">|</span>
-                    </div>
-                    <p className="text-lg md:text-xl text-white/70 max-w-2xl animate-fade-in-delay">
-                      {personalInfo.tagline}
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap gap-4 pt-4">
-                    <Button
-                      onClick={() => scrollToSection('projects')}
-                      className="bg-[#00FFD1] text-black hover:bg-[#00FFD1]/90 hover:scale-105 h-14 px-6 text-lg font-medium rounded-none flex items-center gap-2 transition-all duration-400 hero-button"
-                    >
-                      View My Work
-                      <ArrowRight className="w-5 h-5" />
-                    </Button>
-                    <Button
-                      onClick={() => scrollToSection('contact')}
-                      className="bg-white/10 text-white hover:bg-white hover:text-black hover:scale-105 h-14 px-6 text-lg font-medium rounded-none transition-all duration-400 hero-button"
-                    >
-                      Get In Touch
-                    </Button>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-4 pt-3 animate-fade-in-delay">
-                    <a
-                      href={`mailto:${personalInfo.email}`}
-                      className="text-white/60 hover:text-[#00FFD1] transition-colors duration-300 p-1"
-                      aria-label="Email"
-                      title={`Email: ${personalInfo.email}`}
-                    >
-                      <Mail className="w-6 h-6" />
-                    </a>
-                    {social.map((platform) => (
-                      <a
-                        key={platform.name}
-                        href={platform.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-white/60 hover:text-[#00FFD1] transition-colors duration-300 p-1"
-                        aria-label={platform.name}
-                        title={platform.name}
-                      >
-                        <platform.icon className="w-6 h-6" />
-                      </a>
-                    ))}
-                  </div>
-                </div>
-                <div className="flex-shrink-0">
-                  <div className="relative w-64 h-64 md:w-80 md:h-80 profile-container">
-                    <div className="absolute inset-0 bg-[#00FFD1]/20 rounded-lg blur-3xl animate-pulse-slow"></div>
-                    <Tilt
-                      tiltMaxAngleX={10}
-                      tiltMaxAngleY={10}
-                      perspective={1000}
-                      transitionSpeedMs={1500}
-                      scale={1.05}
-                      glareEnable={false}
-                      glareMaxOpacity={0}
-                      glareColor="#00FFD1"
-                      glarePosition="all"
-                      glareBorderRadius="0.5rem"
-                      className="rounded-lg h-full border border-white/25 tilt-card-glow"
-                    >
-                      <img
-                        src={personalInfo.profileImage}
-                        alt={personalInfo.name}
-                        className="relative w-full h-full object-cover rounded-lg pointer-events-none"
-                      />
-                    </Tilt>
-                  </div>
-                </div>
-              </div>
-              <div className="flex justify-center mt-16 animate-bounce">
-                <ChevronDown className="w-8 h-8 text-[#00FFD1]" />
-              </div>
-            </div>
-          </>
-        }
+        heroContent={<HeroSection onScrollToSection={scrollToSection} />}
       />
 
       {/* Tech Stack Marquee */}
