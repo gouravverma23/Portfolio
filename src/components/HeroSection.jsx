@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight, Sparkles, Mail, Copy, Check } from 'lucide-react';
 import profileCutout from './ui/profilecutout.png';
-import { personalInfo } from '../pageData';
+import { personalInfo, social } from '../pageData';
 
 const formatIST = () => {
   try {
@@ -19,6 +19,17 @@ const formatIST = () => {
 
 const HeroSection = ({ onScrollToSection }) => {
   const [istTime, setIstTime] = useState(formatIST);
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(personalInfo.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // Fallback ignored if clipboard unavailable
+    }
+  };
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -146,21 +157,69 @@ const HeroSection = ({ onScrollToSection }) => {
               </p>
             </div>
 
-            {/* Bottom-Right IST Clock & Reply Note */}
-            <div className="flex items-end justify-between md:block md:text-right border-t md:border-t-0 border-white/10 pt-3 md:pt-0">
-              <div>
-                <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#00FFD1] font-mono mb-0.5 md:mb-1">
-                  IST · India
-                </p>
-                <p className="text-lg sm:text-2xl md:text-3xl lg:text-4xl font-semibold text-white tracking-tight tabular-nums leading-none">
-                  {istTime}
+            {/* Bottom-Right IST Clock, Reply Note & Social Icons */}
+            <div className="flex flex-col gap-3 md:items-end border-t md:border-t-0 border-white/10 pt-3 md:pt-0">
+              <div className="flex items-end justify-between md:block md:text-right w-full">
+                <div>
+                  <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#00FFD1] font-mono mb-0.5 md:mb-1">
+                    IST · India
+                  </p>
+                  <p className="text-lg sm:text-2xl md:text-3xl lg:text-4xl font-semibold text-white tracking-tight tabular-nums leading-none">
+                    {istTime}
+                  </p>
+                </div>
+                <p className="text-[11px] sm:text-xs md:text-sm text-white/65 md:mt-2 text-right">
+                  I usually reply within a day.
                 </p>
               </div>
-              <p className="text-[11px] sm:text-xs md:text-sm text-white/65 md:mt-2 text-right">
-                I usually reply within a day.
-              </p>
+              <div className="flex flex-wrap items-center md:justify-end gap-3">
+                <a
+                  href={`mailto:${personalInfo.email}`}
+                  className="text-white/60 hover:text-[#00FFD1] transition-colors duration-300 p-1"
+                  aria-label="Email"
+                  title={`Email: ${personalInfo.email}`}
+                >
+                  <Mail className="w-5 h-5" />
+                </a>
+                {social.map((platform) => (
+                  <a
+                    key={platform.name}
+                    href={platform.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-white/60 hover:text-[#00FFD1] transition-colors duration-300 p-1"
+                    aria-label={platform.name}
+                    title={platform.name}
+                  >
+                    <platform.icon className="w-5 h-5" />
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
+        </div>
+
+        {/* Center-Bottom Email with Minimal Copy Button */}
+        <div className="mt-4 md:mt-0 md:absolute md:left-1/2 md:-translate-x-1/2 md:bottom-12 flex items-center justify-center gap-2 pointer-events-auto">
+          <a
+            href={`mailto:${personalInfo.email}`}
+            className="text-xs sm:text-sm text-white/70 hover:text-white transition-colors duration-200 tracking-wide font-mono"
+          >
+            {personalInfo.email}
+          </a>
+          <button
+            type="button"
+            onClick={handleCopyEmail}
+            aria-label={copied ? 'Email copied' : 'Copy email'}
+            title={copied ? 'Copied!' : 'Copy email'}
+            className="text-white/50 hover:text-[#00FFD1] transition-colors duration-200 p-1"
+          >
+            {copied ? (
+              <Check className="w-3.5 h-3.5 text-[#00FFD1]" />
+            ) : (
+              <Copy className="w-3.5 h-3.5" />
+            )}
+          </button>
         </div>
       </div>
     </div>
