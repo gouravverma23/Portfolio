@@ -17,6 +17,8 @@ import HeroAboutTransition from '../components/HeroAboutTransition';
 import HeroSection from '../components/HeroSection';
 import HorizontalProjectsScroll from '../components/HorizontalProjectsScroll';
 import ExperienceSection from '../components/ExperienceSection';
+import SkillsSection from '../components/SkillsSection';
+import ServicesSection from '../components/ServicesSection';
 
 const typewriterTitles = [
   'Full Stack Developer',
@@ -78,56 +80,6 @@ const BackgroundEffect = React.memo(() => {
   );
 });
 
-const SkillGroup = ({ group }) => {
-  const [expandedSkills, setExpandedSkills] = useState({});
-
-  const toggleSkill = (skillName) => {
-    setExpandedSkills(prev => ({
-      ...prev,
-      [skillName]: !prev[skillName]
-    }));
-  };
-
-  return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 ">
-      {group.items.map((skill, idx) => (
-        <div key={idx} className="space-y-2">
-          <div
-            onClick={() => skill.subItems && toggleSkill(skill.name)}
-            className={`flex items-center justify-between p-3 bg-white/5 border border-white/10 skill-item group relative transition-all duration-300 ${skill.subItems ? 'cursor-pointer hover:bg-white/10' : 'cursor-default'}`}
-          >
-            <div className="flex items-center gap-3">
-              <skill.icon className="w-5 h-5 text-[#00FFD1] skill-icon group-hover:scale-110 transition-transform duration-300" />
-              <span className="text-white/85 text-sm md:text-base">{skill.name}</span>
-            </div>
-            {skill.subItems && (
-              <ChevronDown
-                className={`w-4 h-4 text-[#00FFD1]/50 transition-transform duration-300 ${expandedSkills[skill.name] ? 'rotate-180' : ''}`}
-              />
-            )}
-          </div>
-          {skill.subItems && expandedSkills[skill.name] && (
-            <div className="ml-8 space-y-2 relative animate-fade-in">
-              {skill.subItems.map((subItem, sIdx) => (
-                <div key={sIdx} className="relative flex items-center gap-3 pl-4 py-1 group/sub">
-                  <div className="absolute -left-4 top-0 bottom-1/2 w-4 border-l border-b border-[#00FFD1]/30 rounded-bl-lg"></div>
-                  {sIdx < skill.subItems.length - 1 && (
-                    <div className="absolute -left-4 top-1/2 bottom-0 border-l border-[#00FFD1]/30"></div>
-                  )}
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#00FFD1]/40 group-hover/sub:bg-[#00FFD1] group-hover/sub:shadow-[0_0_8px_#00FFD1] transition-all duration-300"></div>
-                  <span className="text-white/60 text-xs md:text-sm group-hover/sub:text-white transition-colors duration-300 cursor-default">
-                    {subItem}
-                  </span>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      ))}
-    </div>
-  );
-};
-
 const Portfolio = () => {
   const navigate = useNavigate();
   const lenisRef = useRef(null);
@@ -135,6 +87,12 @@ const Portfolio = () => {
   const [displayedText, setDisplayedText] = useState('');
   const [currentTitleIndex, setCurrentTitleIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
+  const [expandedProjects, setExpandedProjects] = useState({});
+
+  const toggleProjectDetails = (id, e) => {
+    e.stopPropagation();
+    setExpandedProjects((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
 
   useEffect(() => {
     setIsVisible(true);
@@ -281,7 +239,9 @@ const Portfolio = () => {
           </div>
         }
       >
-        {projects.filter(p => p.pinned).map((project) => (
+        {projects.filter(p => p.pinned).map((project) => {
+          const isExpanded = Boolean(expandedProjects[project.id]);
+          return (
           <div key={project.id} className="w-[80vw] sm:w-[60vw] md:w-[40vw] lg:w-[38vw] xl:w-[37vw] max-w-[540px] flex-shrink-0">
             <TiltedCard
               containerHeight="100%"
@@ -329,11 +289,26 @@ const Portfolio = () => {
                   <CardTitle className="text-xl md:text-2xl text-white [transform:translateZ(35px)] [transform-style:preserve-3d] transition-transform duration-200">
                     {project.title}
                   </CardTitle>
-                  <CardDescription className="text-white/85 text-sm md:text-base leading-relaxed [transform:translateZ(20px)] [transform-style:preserve-3d]">
+                  <button
+                    type="button"
+                    onClick={(e) => toggleProjectDetails(project.id, e)}
+                    aria-expanded={isExpanded}
+                    className="sm:hidden inline-flex items-center gap-1.5 pt-1 text-xs font-mono text-[#00FFD1] hover:text-white transition-colors duration-200 w-fit"
+                  >
+                    <span>{isExpanded ? 'Hide details' : 'View details'}</span>
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 transition-transform duration-300 ${
+                        isExpanded ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+                  <CardDescription
+                    className={`${isExpanded ? 'block' : 'hidden'} sm:block text-white/85 text-sm md:text-base leading-relaxed [transform:translateZ(20px)] [transform-style:preserve-3d]`}
+                  >
                     {project.description}
                   </CardDescription>
                 </CardHeader>
-                <CardContent className="mt-auto [transform-style:preserve-3d]">
+                <CardContent className={`${isExpanded ? 'block' : 'hidden'} sm:block mt-auto [transform-style:preserve-3d]`}>
                   <div className="flex flex-wrap gap-2 [transform:translateZ(25px)] [transform-style:preserve-3d]">
                     {project.technologies.map((tech, idx) => (
                       <Badge
@@ -349,7 +324,8 @@ const Portfolio = () => {
               </Card>
             </TiltedCard>
           </div>
-        ))}
+          );
+        })}
         {/*Stay tuned message if no pinned projects or just extra info*/}
         {projects.filter(p => p.pinned).length === 0 && (
           <div className="w-full text-center mt-6">
@@ -364,62 +340,10 @@ const Portfolio = () => {
       </HorizontalProjectsScroll>
 
       {/* Skills Section */}
-      <section id="skills" className="min-h-screen flex items-center px-6 md:px-[7.6923%] py-20 relative z-10">
-        <div className="w-full max-w-6xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-semibold mb-12 text-[#00FFD1] section-title">Skills</h2>
-          <div className="grid sm:grid-cols-1 md:grid-cols-2 gap-8">
-            {skills.map((skillGroup, index) => (
-              <Card key={index} className="bg-[#121212] border-white/25 rounded-2xl card-hover skills-card">
-                <CardHeader>
-                  <CardTitle className="text-xl md:text-2xl text-[#00FFD1]">{skillGroup.category}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <SkillGroup group={skillGroup} />
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
+      <SkillsSection skills={skills} />
 
       {/* Services Section */}
-      <section id="services" className="min-h-screen flex items-center px-6 md:px-[7.6923%] py-20 relative z-10">
-        <div className="w-full max-w-6xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-semibold mb-12 text-[#00FFD1] section-title">Services</h2>
-          <div className="grid md:grid-cols-3 gap-8">
-            {services.map((service) => (
-              <Tilt
-                key={service.id}
-                tiltMaxAngleX={10}
-                tiltMaxAngleY={10}
-                perspective={1000}
-                transitionSpeedMs={1500}
-                scale={1.02}
-                glareEnable={true}
-                glareMaxOpacity={0.15}
-                glareColor="#00FFD1"
-                glarePosition="all"
-                glareBorderRadius="1rem"
-                className="rounded-2xl h-full border border-white/25 tilt-card-glow"
-              >
-                <Card className="bg-[#121212] border-none h-full flex flex-col items-center text-center p-6 rounded-2xl pointer-events-none">
-                  <div className="mb-6 p-4 bg-[#00FFD1]/10 rounded-full">
-                    <service.icon className="w-10 h-10 text-[#00FFD1]" />
-                  </div>
-                  <CardHeader className="p-0 mb-4">
-                    <CardTitle className="text-xl md:text-2xl text-white mb-2">{service.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent className="p-0">
-                    <CardDescription className="text-white/70 text-base leading-relaxed">
-                      {service.description}
-                    </CardDescription>
-                  </CardContent>
-                </Card>
-              </Tilt>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ServicesSection />
 
       {/* Contact Section */}
       <section id="contact" className="min-h-screen flex items-center px-6 md:px-[7.6923%] py-20 relative z-10">
