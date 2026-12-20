@@ -49,28 +49,32 @@ const BackgroundEffect = React.memo(() => {
   }, []);
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-0">
-      <div className="animated-gradient"></div>
-      <div className="grid-overlay"></div>
-      <div
-        className="cursor-dot"
-        style={{
-          left: `${mousePosition.x}px`,
-          top: `${mousePosition.y}px`
-        }}
-      ></div>
-      {/* Trailing sparkles */}
-      {sparkles.map((sparkle) => (
+    <>
+      <div className="fixed inset-0 pointer-events-none z-0">
+        <div className="animated-gradient"></div>
+        <div className="grid-overlay"></div>
+      </div>
+      <div className="fixed inset-0 pointer-events-none z-40">
         <div
-          key={sparkle.id}
-          className="trailing-sparkle"
+          className="cursor-dot"
           style={{
-            left: `${sparkle.x}px`,
-            top: `${sparkle.y}px`
+            left: `${mousePosition.x}px`,
+            top: `${mousePosition.y}px`
           }}
         ></div>
-      ))}
-    </div>
+        {/* Trailing sparkles */}
+        {sparkles.map((sparkle) => (
+          <div
+            key={sparkle.id}
+            className="trailing-sparkle"
+            style={{
+              left: `${sparkle.x}px`,
+              top: `${sparkle.y}px`
+            }}
+          ></div>
+        ))}
+      </div>
+    </>
   );
 });
 
