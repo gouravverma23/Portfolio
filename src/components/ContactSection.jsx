@@ -58,7 +58,7 @@ const ContactSection = () => {
           >
             <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-[#00FFD1]">
               <span className="w-2 h-2 rounded-full bg-[#00FFD1] animate-pulse" />
-              <span>Open for Projects &amp; Collaborations</span>
+              <span>{personalInfo.availability}</span>
             </div>
 
             <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.04] text-white">
@@ -137,7 +137,7 @@ const ContactSection = () => {
                 </button>
               </div>
               <p className="text-xs text-white/50">
-                I usually reply within a day.
+                {personalInfo.replyNote}
               </p>
             </div>
 

@@ -1,8 +1,6 @@
 import React, { useRef, useMemo } from 'react';
 import { motion, useScroll, useTransform, useSpring } from 'motion/react';
-
-const ABOUT_TEXT =
-  'I’m Gaurav Verma, a Computer Science student at USICT, GGSIPU building full-stack web apps, AI/ML solutions, and scalable backend systems—turning hard engineering problems into fast, minimal digital products.';
+import { about } from '../pageData';
 
 const SPRING_CONFIG = {
   stiffness: 120,
@@ -27,7 +25,7 @@ const RevealWord = ({ word, progress, range }) => {
 const HeroAboutTransition = ({ heroContent }) => {
   const aboutRef = useRef(null);
 
-  const words = useMemo(() => ABOUT_TEXT.split(' '), []);
+  const words = useMemo(() => about.summary.split(' '), []);
 
   // Track Hero exit as About slides up over the sticky Hero (0 -> 1 over 100vh)
   const { scrollYProgress: heroScrollProgress } = useScroll({

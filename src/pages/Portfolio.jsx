@@ -344,7 +344,7 @@ const Portfolio = () => {
       <SkillsSection skills={skills} />
 
       {/* Services Section */}
-      <ServicesSection />
+      <ServicesSection services={services} />
 
       {/* Contact Section */}
       <ContactSection />

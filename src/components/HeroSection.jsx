@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, useTransform, useMotionValue } from 'motion/react';
 import { ArrowRight, Sparkles, Mail, Copy, Check } from 'lucide-react';
-import profileCutout from './ui/profilecutout.png';
 import { personalInfo, social } from '../pageData';
 
 const formatIST = () => {
@@ -100,7 +99,7 @@ const HeroSection = ({ onScrollToSection, scrollProgress }) => {
       >
         <div className="relative w-[90vw] sm:w-[70vw] md:w-[54vw] lg:w-[44vw] max-w-[660px] h-full md:h-[82vh] flex items-end justify-center">
           <img
-            src={profileCutout}
+            src={personalInfo.profileImage}
             alt={personalInfo.name}
             className="w-full h-full object-contain object-bottom drop-shadow-[0_0_50px_rgba(0,0,0,0.9)]"
           />
@@ -147,7 +146,7 @@ const HeroSection = ({ onScrollToSection, scrollProgress }) => {
                 {personalInfo.title}
               </p>
               <p className="text-xs sm:text-sm text-white/70 max-w-xs leading-relaxed">
-                Building fast full-stack web apps, AI/ML solutions, and scalable backend systems with clean design.
+                {personalInfo.bio}
               </p>
             </div>
 
@@ -195,7 +194,7 @@ const HeroSection = ({ onScrollToSection, scrollProgress }) => {
                   </p>
                 </div>
                 <p className="text-[11px] sm:text-xs md:text-sm text-white/65 md:mt-2 text-right">
-                  I usually reply within a day.
+                  {personalInfo.replyNote}
                 </p>
               </div>
               <div className="flex flex-wrap items-center md:justify-end gap-3">

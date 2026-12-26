@@ -1,6 +1,6 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { motion, useScroll } from 'motion/react';
-import { Layers } from 'lucide-react';
+import { services as defaultServices } from '../pageData';
 import WireframeBuildAnimation from './WireframeBuildAnimation';
 import FullStackStackAnimation from './FullStackStackAnimation';
 
@@ -19,28 +19,6 @@ const useIsDesktop = () => {
 
   return isDesktop;
 };
-
-const SERVICE_LIST = [
-  {
-    id: 'website-development',
-    index: '01 / Service',
-    title: 'Website Development',
-    description:
-      'Fast, responsive landing pages, portfolios, and modern frontend experiences built with React, Tailwind CSS, and smooth scroll-driven interactions.',
-    highlights: ['Responsive UI', 'Smooth Animations', 'SEO & Performance'],
-    visual: 'wireframe',
-  },
-  {
-    id: 'fullstack-apps',
-    index: '02 / Service',
-    title: 'Full-Stack Web Apps',
-    description:
-      'Complete end-to-end web applications combining polished frontends, scalable backends, and continuous management.',
-    highlights: ['End-to-End Build', 'Long-Term Support'],
-    visual: 'fullstack',
-    icon: Layers,
-  },
-];
 
 const ServiceRow = ({ service, isLast, isDesktop }) => {
   const containerRef = useRef(null);
@@ -129,7 +107,7 @@ const ServiceRow = ({ service, isLast, isDesktop }) => {
   );
 };
 
-const ServicesSection = () => {
+const ServicesSection = ({ services = defaultServices }) => {
   const isDesktop = useIsDesktop();
 
   return (
@@ -149,11 +127,11 @@ const ServicesSection = () => {
         </motion.h2>
 
         <div>
-          {SERVICE_LIST.map((service, index) => (
+          {services.map((service, index) => (
             <ServiceRow
               key={service.id}
               service={service}
-              isLast={index === SERVICE_LIST.length - 1}
+              isLast={index === services.length - 1}
               isDesktop={isDesktop}
             />
           ))}
