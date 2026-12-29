@@ -1,10 +1,15 @@
-import profileCutout from '../components/ui/profilecutout.png';
+import profileCutout from '../components/ui/NewSunglassesProfile.png';
 import { Layout, Layers, Linkedin, Github, Twitter, Instagram } from 'lucide-react';
 import { FaDiscord } from 'react-icons/fa';
 
 export const personalInfo = {
   name: "Gourav Verma",
   title: "Aspiring Software Engineer",
+  titles: [
+    "Aspiring Software Engineer",
+    "Frontend Developer",
+    "AI / ML Enthusiast"
+  ],
   tagline: "Turning curiosity into code.",
   bio: "Building fast full-stack web apps, AI/ML solutions, and scalable backend systems with clean design.",
   availability: "Open for Projects & Collaborations",

@@ -21,6 +21,42 @@ const HeroSection = ({ onScrollToSection, scrollProgress }) => {
   const [istTime, setIstTime] = useState(formatIST);
   const [copied, setCopied] = useState(false);
 
+  const heroTitles =
+    personalInfo.titles && personalInfo.titles.length > 0
+      ? personalInfo.titles
+      : [personalInfo.title];
+
+  const [titleIndex, setTitleIndex] = useState(0);
+  const [typedText, setTypedText] = useState('');
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const currentFullTitle = heroTitles[titleIndex % heroTitles.length];
+    let timeout;
+
+    if (!isDeleting && typedText === currentFullTitle) {
+      timeout = setTimeout(() => setIsDeleting(true), 1800);
+    } else if (isDeleting && typedText === '') {
+      timeout = setTimeout(() => {
+        setIsDeleting(false);
+        setTitleIndex((prev) => (prev + 1) % heroTitles.length);
+      }, 300);
+    } else {
+      timeout = setTimeout(
+        () => {
+          setTypedText((prev) =>
+            isDeleting
+              ? currentFullTitle.slice(0, prev.length - 1)
+              : currentFullTitle.slice(0, prev.length + 1)
+          );
+        },
+        isDeleting ? 40 : 75
+      );
+    }
+
+    return () => clearTimeout(timeout);
+  }, [typedText, isDeleting, titleIndex, heroTitles]);
+
   const fallbackProgress = useMotionValue(0);
   const progress = scrollProgress || fallbackProgress;
 
@@ -142,8 +178,15 @@ const HeroSection = ({ onScrollToSection, scrollProgress }) => {
             </div>
 
             <div className="space-y-1">
-              <p className="text-[11px] sm:text-xs md:text-sm uppercase tracking-[0.16em] text-[#00FFD1] font-semibold">
-                {personalInfo.title}
+              <p
+                className="text-[11px] sm:text-xs md:text-sm uppercase tracking-[0.16em] text-[#00FFD1] font-semibold min-h-[1.25rem] flex items-center"
+                aria-label={heroTitles[titleIndex % heroTitles.length]}
+              >
+                <span>{typedText}</span>
+                <span
+                  aria-hidden="true"
+                  className="inline-block w-[2px] h-[1em] bg-[#00FFD1] ml-1 animate-pulse"
+                />
               </p>
               <p className="text-xs sm:text-sm text-white/70 max-w-xs leading-relaxed">
                 {personalInfo.bio}

@@ -1,5 +1,5 @@
 import { FaJs, FaPython, FaJava, FaHtml5, FaReact, FaNodeJs, FaGitAlt, FaDatabase, FaChartBar, FaCss3, FaRobot } from 'react-icons/fa';
-import { SiCplusplus, SiMysql, SiTailwindcss, SiExpress, SiFastapi, SiPostgresql, SiSupabase, SiMongodb, SiVercel, SiNumpy, SiPandas, SiScikitlearn, SiRender, SiPostman } from 'react-icons/si';
+import { SiCplusplus, SiMysql, SiTailwindcss, SiExpress, SiFastapi, SiPostgresql, SiSupabase, SiMongodb, SiVercel, SiNumpy, SiPandas, SiScikitlearn, SiRender, SiPostman, SiThreedotjs, SiBlender } from 'react-icons/si';
 
 export const skills = [
   {
@@ -24,9 +24,11 @@ export const skills = [
     items: [
       { name: "HTML", icon: FaHtml5 },
       { name: "CSS", icon: FaCss3 },
-      { name: "Javascript", icon: FaJs, subItems: ["React", "Nodejs", "Expressjs"] },
+      { name: "Javascript/Typescript", icon: FaJs, subItems: ["React", "Nodejs", "Expressjs"] },
       { name: "React", icon: FaReact },
-      { name: "Tailwind CSS", icon: SiTailwindcss }
+      { name: "Tailwind CSS", icon: SiTailwindcss },
+      { name: "Blender", icon: SiBlender },
+      { name: "threejs", icon: SiThreedotjs }
     ]
   },
   {
