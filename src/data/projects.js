@@ -16,7 +16,61 @@ import parakhUploadAS from '../components/ui/ParakhProjectScreenshots/AnswerShee
 import parakhResult from '../components/ui/ParakhProjectScreenshots/ResultPage.png';
 import parakhArch from '../components/ui/ParakhProjectScreenshots/architecture.jpeg';
 
+import house3dCover from '../components/ui/House3DProjectScreenshots/cover.jpg';
+
+import stashlyLanding from '../components/ui/StashlyScreenshots/Screenshot 2026-12-30 005139.png';
+import stashlyAuth from '../components/ui/StashlyScreenshots/Screenshot 2026-12-30 010528.png';
+import stashlyDashboard from '../components/ui/StashlyScreenshots/Screenshot 2026-12-30 010701.png';
+import stashlyCollections from '../components/ui/StashlyScreenshots/Screenshot 2026-12-30 010837.png';
+import stashlyCollectionView from '../components/ui/StashlyScreenshots/Screenshot 2026-12-30 011027.png';
+import stashlyAddBookmark from '../components/ui/StashlyScreenshots/Screenshot 2026-12-30 011123.png';
+
 export const projects = [
+  {
+    id: 6,
+    title: "3D House Walkthrough",
+    slug: "3d-house-walkthrough",
+    description: "Interactive 3D architectural walkthrough of a complete G+1 residential house (with roof terrace, staircase mumty, parking, modular kitchens, false ceilings, bathrooms, and custom furniture) modeled in Blender and deployed with React, TypeScript, and Three.js.",
+    technologies: ["Blender", "Three.js", "React", "TypeScript", "WebGL", "Vercel"],
+    github: "https://github.com/gouravverma23/House3DModel.git",
+    demo: "https://house3-d-model.vercel.app/",
+    image: house3dCover,
+    pinned: true,
+    details: [
+      { type: "heading", text: "Project Overview" },
+      { type: "paragraph", text: "Interactive 3D Architectural House Walkthrough (House3DModel) is an end-to-end 3D modeling, optimization, and interactive WebGL visualization project. Starting from 2D PDF floor plans and real-world reference photos, the complete G+1 residential house was modeled in Blender and exported as an optimized web-ready asset for smooth real-time exploration in a responsive React, TypeScript, and Three.js web application." },
+      { type: "image", src: house3dCover, alt: "Interactive 3D House Walkthrough — Exterior Landing View" },
+
+      { type: "heading", text: "Architectural Scope" },
+      {
+        type: "list", items: [
+          "Complete G+1 residential house structure including Ground Floor, First Floor, Balcony, Roof Terrace, and staircase mumty.",
+          "Exterior parking area and front gate elevation matched against real-world reference photos.",
+          "Detailed interiors featuring modular kitchens, false ceilings, bathrooms, and custom furniture.",
+          "Realistic PBR materials and lighting calibrated for interactive browser rendering."
+        ]
+      },
+
+      { type: "heading", text: "Interactive Web Walkthrough Features" },
+      {
+        type: "list", items: [
+          "Two viewing modes: Enter Walkthrough (first-person exploration) and Orbit Overview.",
+          "Stair climbing and instant room teleport navigation across floors and terraces.",
+          "Optimized, compressed 3D model delivery designed to run smoothly on laptops and smartphones without dedicated GPUs.",
+          "Responsive React + TypeScript + Three.js frontend deployed on Vercel."
+        ]
+      },
+
+      { type: "heading", text: "Tech Stack & Pipeline" },
+      {
+        type: "list", items: [
+          "3D Modeling & Optimization: Blender (from 2D PDF floor plans & reference photos), PBR texturing, and web asset compression.",
+          "Interactive WebGL App: React, TypeScript, Three.js.",
+          "Deployment & Source: Vercel live preview & GitHub repository (House3DModel)."
+        ]
+      }
+    ]
+  },
   {
     id: 5,
     title: "Parakh: AI-Powered Answer Sheet Evaluation System",
@@ -258,35 +312,66 @@ export const projects = [
     ]
   },
   {
-    id: 1,
-    title: "Website for my Instagram Fact page",
-    slug: "instagram-fact-page-website",
-    description: "Creating reels that make you say “I didn’t know that!” 🤯🎥.Facts,News,Science,Technology,Current Affair, logic & learning — delivered creatively 🎬💡",
-    technologies: ["HTML", "CSS", "JAVASCRIPT"],
-    github: "https://github.com/gouravverma23/demowebsite",
-    demo: "https://gouravverma23.github.io/demowebsite/",
-    image: websiteFront,
-    pinned: false,
+    id: 7,
+    title: "Stashly — Smart Bookmark Manager",
+    slug: "stashly-smart-bookmark-manager",
+    description: "A full-stack bookmark manager built with React, Node.js, Express, and MongoDB featuring auto-generated Open Graph link previews, color-coded collections, weighted full-text search, click analytics, JSON/CSV import & export, and a responsive light/dark UI.",
+    technologies: ["React", "Vite", "Tailwind CSS", "Node.js", "Express", "MongoDB", "JWT", "Cheerio", "Framer Motion"],
+    github: "https://github.com/gouravverma23/LinkVault",
+    demo: "https://stashly-gv.vercel.app/",
+    image: stashlyLanding,
+    pinned: true,
     details: [
       { type: "heading", text: "Project Overview" },
-      { type: "paragraph", text: "This is the original website built for my Instagram page @factsnreel. The goal was to create a web presence that mirrors the energy and curiosity-driven content of the Instagram page — covering facts, news, science, technology, current affairs, and more." },
-      { type: "subheading", text: "Purpose & Motivation" },
-      { type: "paragraph", text: "With over years of content creation experience on Instagram, I wanted a dedicated platform where visitors could explore curated facts and interesting content beyond the constraints of social media. This website serves as a landing page and content hub for the brand." },
-      { type: "image", src: websiteFront, alt: "Homepage screenshot of the Factsnreel website" },
-      { type: "subheading", text: "Key Features" },
+      { type: "paragraph", text: "Stashly is a full-stack web application built with React 19, Node.js, Express, and MongoDB Atlas that helps users save, organize, search, and track bookmarks at scale. It combines automatic server-side URL metadata scraping (Open Graph title, description, favicon, and preview image) with custom color-coded collections, multi-tag filtering, weighted full-text search, click analytics, JSON/CSV import & export, and a responsive light/dark UI with a spring-animated collapsible sidebar." },
+      { type: "image", src: stashlyLanding, alt: "Stashly Landing Page — Every link that matters, curated in one quiet place" },
+
+      { type: "heading", text: "Key Features" },
       {
         type: "list", items: [
-          "Fully responsive layout that works across all devices",
-          "Clean and modern UI design with engaging visuals",
-          "Smooth scrolling and navigation experience",
-          "Optimized loading performance for fast page loads",
-          "Direct integration links to social media platforms"
+          "Bookmark Management: Create, edit, and delete bookmarks with URL, title, description, category, tags, and favorite toggling.",
+          "Auto Link Previews: Server-side metadata scraper (POST /api/preview) using Axios + Cheerio to fetch og:title, og:description, favicon, and og:image, with graceful fallback when sites block scraping.",
+          "Organization & Discovery: Categories, multi-tag chip input (TagInput), named color-coded Collections with a dynamic sidebar dropdown, debounced weighted MongoDB full-text search (title, tags, description, url), pagination, filtering, and sorting (newest, oldest, A–Z, Z–A, most visited).",
+          "Analytics Dashboard: Tracks click count and last-clicked timestamps; displays total bookmarks, favorites, categories, recent saves, and most-visited links.",
+          "Import / Export: Export bookmarks as JSON or CSV, and bulk import from JSON.",
+          "Authentication: Custom JWT auth with bcryptjs password hashing, protected routes, and profile management on main; enhanced Clerk migration (@clerk/react + @clerk/express) with automatic MongoDB user provisioning on the backend-clerk branch.",
+          "UI/UX: Light/dark theming with CSS variables, Framer Motion animations, collapsible animated sidebar (⌘B / Ctrl+B + mobile drawer with focus trap), skeleton loaders, toast notifications, and a free-tier cold-start wakeup notice (ServerWakeupNotice)."
         ]
       },
-      { type: "heading", text: "Tech Stack & Implementation" },
-      { type: "paragraph", text: "The website was built using vanilla HTML, CSS, and JavaScript — no frameworks or libraries. This was a deliberate choice to strengthen my fundamentals and demonstrate that a polished, modern-looking website can be built from scratch." },
-      { type: "subheading", text: "Challenges & Learnings" },
-      { type: "paragraph", text: "Building this project from scratch taught me how to structure semantic HTML, write maintainable CSS with proper naming conventions, and handle DOM interactions with plain JavaScript. It was my first complete web project and laid the foundation for everything that followed." },
+
+      { type: "heading", text: "Application Walkthrough" },
+      { type: "subheading", text: "Analytics Dashboard" },
+      { type: "image", src: stashlyDashboard, alt: "Stashly Analytics Dashboard showing totals, click stats, most visited, and recent bookmarks" },
+      { type: "subheading", text: "Color-Coded Collections" },
+      { type: "image", src: stashlyCollections, alt: "Stashly Color-Coded Collections with dynamic sidebar dropdown" },
+      { type: "subheading", text: "Collection View & Auto Link Previews" },
+      { type: "image", src: stashlyCollectionView, alt: "Stashly Collection View with Open Graph preview images, filters, and sorting" },
+      { type: "subheading", text: "Add New Bookmark" },
+      { type: "image", src: stashlyAddBookmark, alt: "Stashly Add New Bookmark form with category, collection, and tag input" },
+      { type: "subheading", text: "Authentication" },
+      { type: "image", src: stashlyAuth, alt: "Stashly Create Account authentication screen" },
+
+      { type: "heading", text: "Tech Stack" },
+      {
+        type: "list", items: [
+          "Frontend: React 19, Vite 8, Tailwind CSS v3, React Router v7, Axios, Framer Motion / Motion, Lucide React, React Hot Toast, Context API.",
+          "Backend: Node.js, Express 4, Cheerio, Axios, express-validator.",
+          "Database: MongoDB Atlas (Mongoose 8) with compound & weighted text indexes.",
+          "Auth & Security: JWT + bcryptjs (Clerk on backend-clerk branch), Helmet, express-rate-limit, express-mongo-sanitize, CORS allowlisting.",
+          "Deployment & Tooling: Structured for Vercel (frontend) + Render (backend) + MongoDB Atlas; oxlint, nodemon, concurrently."
+        ]
+      },
+
+      { type: "heading", text: "Engineering Highlights" },
+      {
+        type: "list", items: [
+          "Built a full-stack bookmark manager (React 19, Node.js, Express, MongoDB) with CRUD workflows, pagination, sorting, filtering, JSON/CSV export, and JSON import.",
+          "Implemented server-side URL metadata scraping with Cheerio and Axios to auto-populate titles, descriptions, favicons, and Open Graph preview images with resilient fallback handling.",
+          "Designed Mongoose compound and weighted text indexes (title, tags, description, url) for fast scoped queries, full-text search, and click-tracking analytics.",
+          "Hardened the Express API with Helmet, CORS allowlisting, NoSQL injection sanitization (express-mongo-sanitize), proxy-aware rate limiting (separate general API and auth limits), and express-validator.",
+          "Crafted a responsive Tailwind CSS design system with light/dark theming, skeleton loaders, debounced search, and a spring-animated collapsible sidebar (⌘B / Ctrl+B) with a mobile drawer."
+        ]
+      }
     ]
   },
   {
@@ -433,6 +518,38 @@ export const projects = [
     ]
   },
   {
+    id: 1,
+    title: "Website for my Instagram Fact page",
+    slug: "instagram-fact-page-website",
+    description: "Creating reels that make you say “I didn’t know that!” 🤯🎥.Facts,News,Science,Technology,Current Affair, logic & learning — delivered creatively 🎬💡",
+    technologies: ["HTML", "CSS", "JAVASCRIPT"],
+    github: "https://github.com/gouravverma23/demowebsite",
+    demo: "https://gouravverma23.github.io/demowebsite/",
+    image: websiteFront,
+    pinned: false,
+    details: [
+      { type: "heading", text: "Project Overview" },
+      { type: "paragraph", text: "This is the original website built for my Instagram page @factsnreel. The goal was to create a web presence that mirrors the energy and curiosity-driven content of the Instagram page — covering facts, news, science, technology, current affairs, and more." },
+      { type: "subheading", text: "Purpose & Motivation" },
+      { type: "paragraph", text: "With over years of content creation experience on Instagram, I wanted a dedicated platform where visitors could explore curated facts and interesting content beyond the constraints of social media. This website serves as a landing page and content hub for the brand." },
+      { type: "image", src: websiteFront, alt: "Homepage screenshot of the Factsnreel website" },
+      { type: "subheading", text: "Key Features" },
+      {
+        type: "list", items: [
+          "Fully responsive layout that works across all devices",
+          "Clean and modern UI design with engaging visuals",
+          "Smooth scrolling and navigation experience",
+          "Optimized loading performance for fast page loads",
+          "Direct integration links to social media platforms"
+        ]
+      },
+      { type: "heading", text: "Tech Stack & Implementation" },
+      { type: "paragraph", text: "The website was built using vanilla HTML, CSS, and JavaScript — no frameworks or libraries. This was a deliberate choice to strengthen my fundamentals and demonstrate that a polished, modern-looking website can be built from scratch." },
+      { type: "subheading", text: "Challenges & Learnings" },
+      { type: "paragraph", text: "Building this project from scratch taught me how to structure semantic HTML, write maintainable CSS with proper naming conventions, and handle DOM interactions with plain JavaScript. It was my first complete web project and laid the foundation for everything that followed." },
+    ]
+  },
+  {
     id: 3,
     title: "Basic CLI calculator",
     slug: "cli-calculator-c",
@@ -470,7 +587,7 @@ export const projects = [
     github: "https://github.com/gouravverma23/Typingspeed",
     demo: "https://gouravverma23.github.io/Typingspeed/",
     image: "https://image2url.com/r2/default/images/1771265954459-d267e6d5-4ecf-4cc6-b5ae-6d19c23f96da.png",
-    pinned: true,
+    pinned: false,
     details: [
       { type: "heading", text: "Project Overview" },
       { type: "paragraph", text: "A real-time typing speed tester that measures your Words Per Minute (WPM) and accuracy as you type. The app provides instant feedback, helping users track their progress and improve their keyboard skills over time." },

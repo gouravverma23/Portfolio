@@ -101,20 +101,20 @@ const HeroSection = ({ onScrollToSection, scrollProgress }) => {
       <motion.div
         aria-hidden="true"
         style={{ y: glowY, opacity: glowOpacity }}
-        className="pointer-events-none absolute inset-0 will-change-transform bg-[radial-gradient(ellipse_at_50%_38%,rgba(0,255,209,0.14)_0%,transparent_60%)] md:bg-[radial-gradient(ellipse_at_55%_45%,rgba(0,255,209,0.14)_0%,transparent_60%)]"
+        className="pointer-events-none absolute inset-0 will-change-transform bg-[radial-gradient(ellipse_at_50%_34%,rgba(0,255,209,0.18)_0%,transparent_58%)] md:bg-[radial-gradient(ellipse_at_55%_45%,rgba(0,255,209,0.14)_0%,transparent_60%)]"
       />
 
       {/* Massive Background Condensed Wordmark (deepest parallax layer) */}
       <motion.div
         aria-hidden="true"
         style={{ y: wordmarkY, scale: wordmarkScale, opacity: wordmarkOpacity }}
-        className="pointer-events-none absolute inset-x-0 top-[76px] sm:top-[84px] md:top-[96px] flex justify-center items-start z-0 px-2 will-change-transform"
+        className="pointer-events-none absolute inset-x-0 top-[68px] sm:top-[76px] md:top-[96px] flex justify-center items-start z-0 px-2 will-change-transform"
       >
         <span
           className="uppercase font-normal leading-[0.82] tracking-[-0.03em] text-center whitespace-nowrap"
           style={{
             fontFamily: "'Bebas Neue', sans-serif",
-            fontSize: 'clamp(4.4rem, 25vw, 29rem)',
+            fontSize: 'clamp(5.2rem, 29vw, 29rem)',
             transform: 'scaleX(0.84) scaleY(1.18)',
             transformOrigin: 'top center',
             background:
@@ -131,18 +131,18 @@ const HeroSection = ({ onScrollToSection, scrollProgress }) => {
       {/* Foreground Profile Cutout (mid parallax layer) */}
       <motion.div
         style={{ y: portraitY, scale: portraitScale }}
-        className="pointer-events-none absolute inset-x-0 top-[96px] bottom-[210px] sm:top-[104px] sm:bottom-[190px] md:inset-x-0 md:top-auto md:bottom-0 z-10 flex justify-center items-end will-change-transform"
+        className="pointer-events-none absolute inset-x-0 top-[118px] bottom-[250px] sm:top-[128px] sm:bottom-[230px] md:inset-x-0 md:top-auto md:bottom-0 z-10 flex justify-center items-end will-change-transform"
       >
-        <div className="relative w-[90vw] sm:w-[70vw] md:w-[54vw] lg:w-[44vw] max-w-[660px] h-full md:h-[82vh] flex items-end justify-center">
+        <div className="relative w-[96vw] sm:w-[76vw] md:w-[54vw] lg:w-[44vw] max-w-[660px] h-full md:h-[82vh] flex items-end justify-center">
           <img
             src={personalInfo.profileImage}
             alt={personalInfo.name}
-            className="w-full h-full object-contain object-bottom drop-shadow-[0_0_50px_rgba(0,0,0,0.9)]"
+            className="w-full h-full object-contain object-bottom scale-[1.06] sm:scale-[1.03] md:scale-100 origin-bottom drop-shadow-[0_0_50px_rgba(0,0,0,0.9)]"
           />
           {/* Smooth bottom fade into #000000 */}
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 h-20 md:h-28 bg-gradient-to-t from-black via-black/75 to-transparent"
+            className="absolute inset-x-0 bottom-0 h-20 md:h-28 bg-gradient-to-t from-black via-black/80 to-transparent"
           />
         </div>
       </motion.div>
@@ -150,17 +150,17 @@ const HeroSection = ({ onScrollToSection, scrollProgress }) => {
       {/* Bottom dark scrim on mobile so overlaid text & buttons always stay crisp */}
       <div
         aria-hidden="true"
-        className="pointer-events-none md:hidden absolute inset-x-0 bottom-0 h-[44vh] z-10 bg-gradient-to-t from-black via-black/95 to-transparent"
+        className="pointer-events-none md:hidden absolute inset-x-0 bottom-0 h-[50vh] z-10 bg-gradient-to-t from-black via-black/92 to-transparent"
       />
 
       {/* Main Overlay Content (foreground parallax layer) */}
       <motion.div
         style={{ y: foregroundY, opacity: foregroundOpacity }}
-        className="relative z-20 px-5 sm:px-8 md:px-12 pb-6 sm:pb-8 md:pb-12 pt-4 will-change-transform"
+        className="relative z-20 px-5 sm:px-8 md:px-12 pb-5 sm:pb-7 md:pb-12 pt-2 md:pt-4 will-change-transform"
       >
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 md:gap-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3.5 sm:gap-5 md:gap-8">
           {/* Left Column */}
-          <div className="w-full md:max-w-md space-y-3 md:space-y-4 pointer-events-auto">
+          <div className="w-full md:max-w-md space-y-2.5 sm:space-y-3 md:space-y-4 pointer-events-auto">
             <div>
               <p
                 className="text-2xl sm:text-3xl md:text-4xl text-white/95 -mb-1 sm:-mb-2"
@@ -169,7 +169,7 @@ const HeroSection = ({ onScrollToSection, scrollProgress }) => {
                 Hello, I&apos;m
               </p>
               <h1
-                className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl uppercase font-normal leading-[0.88] tracking-[0.01em] text-white"
+                className="text-[3.1rem] sm:text-6xl md:text-7xl lg:text-8xl uppercase font-normal leading-[0.88] tracking-[0.01em] text-white"
                 style={{ fontFamily: "'Bebas Neue', sans-serif" }}
               >
                 <span className="inline md:block mr-2 md:mr-0">{firstName}</span>
@@ -188,7 +188,7 @@ const HeroSection = ({ onScrollToSection, scrollProgress }) => {
                   className="inline-block w-[2px] h-[1em] bg-[#00FFD1] ml-1 animate-pulse"
                 />
               </p>
-              <p className="text-xs sm:text-sm text-white/70 max-w-xs leading-relaxed">
+              <p className="text-xs sm:text-sm text-white/75 max-w-[320px] md:max-w-xs leading-relaxed">
                 {personalInfo.bio}
               </p>
             </div>
@@ -214,7 +214,7 @@ const HeroSection = ({ onScrollToSection, scrollProgress }) => {
           </div>
 
           {/* Right Column */}
-          <div className="flex flex-col md:items-end justify-between gap-4 md:gap-12 pointer-events-auto">
+          <div className="flex flex-col md:items-end justify-between gap-3 md:gap-12 pointer-events-auto">
             {/* Subtle Tagline Callout (desktop only) */}
             <div className="hidden md:flex items-center gap-3 max-w-[230px]">
               <span className="w-8 h-8 rounded-full border border-[#00FFD1]/50 bg-[#00FFD1]/10 flex items-center justify-center flex-shrink-0">
@@ -226,7 +226,7 @@ const HeroSection = ({ onScrollToSection, scrollProgress }) => {
             </div>
 
             {/* Bottom-Right IST Clock, Reply Note & Social Icons */}
-            <div className="flex flex-col gap-3 md:items-end border-t md:border-t-0 border-white/10 pt-3 md:pt-0">
+            <div className="flex flex-col gap-2.5 md:gap-3 md:items-end border-t md:border-t-0 border-white/10 pt-3 md:pt-0">
               <div className="flex items-end justify-between md:block md:text-right w-full">
                 <div>
                   <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#00FFD1] font-mono mb-0.5 md:mb-1">
@@ -240,7 +240,7 @@ const HeroSection = ({ onScrollToSection, scrollProgress }) => {
                   {personalInfo.replyNote}
                 </p>
               </div>
-              <div className="flex flex-wrap items-center md:justify-end gap-3">
+              <div className="flex flex-wrap items-center justify-between md:justify-end gap-2 md:gap-3">
                 <a
                   href={`mailto:${personalInfo.email}`}
                   className="text-white/60 hover:text-[#00FFD1] transition-colors duration-300 p-1"
@@ -268,7 +268,7 @@ const HeroSection = ({ onScrollToSection, scrollProgress }) => {
         </div>
 
         {/* Center-Bottom Email with Minimal Copy Button */}
-        <div className="mt-4 md:mt-0 md:absolute md:left-1/2 md:-translate-x-1/2 md:bottom-12 flex items-center justify-center gap-2 pointer-events-auto">
+        <div className="mt-2.5 md:mt-0 md:absolute md:left-1/2 md:-translate-x-1/2 md:bottom-12 flex items-center justify-center gap-2 pointer-events-auto border-t border-white/10 md:border-t-0 pt-2 md:pt-0">
           <a
             href={`mailto:${personalInfo.email}`}
             className="text-xs sm:text-sm text-white/70 hover:text-white transition-colors duration-200 tracking-wide font-mono"
